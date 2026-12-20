@@ -1,52 +1,61 @@
-# Bookings setup: Cal ID → website popup + Google Sheet + "My bookings"
+# Bookings setup: confirmation page and Google Sheet log
 
-Do these once. Use **Dr. Leena's Google account**, the same one connected to Cal ID. The 6-digit codes for "My bookings" are emailed from this account.
+Do this once.
 
-## 1. Create the Google Sheet and backend (about 5 minutes)
+## 1. Show "Your booking is confirmed" on the website
+
+In Cal ID, do this for **each** event (Strategy & Mentorship, and Grand Test Analysis):
+
+1. Open the event and go to **Advanced**.
+2. Turn on **Redirect on booking** (also called "Redirect to a custom URL after a successful booking").
+3. Set the URL to: `https://drleenasanju.in/?booking=confirmed`
+4. Leave **Forward parameters** on. This lets the popup greet the student by first name.
+5. Click **Save**.
+
+After paying, the student lands back on the website and sees a popup:
+**"Your booking is confirmed! You can check the details and timings of your session in your email. Please join 5 minutes before your scheduled time. See you in the class!"**
+
+## 2. Log every booking in a Google Sheet
+
+### a) Create the sheet and script (about 5 minutes)
 
 1. Open https://sheets.new and name the sheet **Leena Mentorship Bookings**.
 2. In the menu, go to **Extensions → Apps Script**.
 3. Delete everything in the editor. Paste the full contents of [`google-apps-script.gs`](google-apps-script.gs) (on GitHub, click **Raw** and copy all of it), then click **Save** 💾.
 4. In the function drop-down at the top, select **setup** and click **Run**.
-   - When Google asks for permission, click **Review permissions**, choose the account, then **Advanced → Go to (project) → Allow**. The script needs this so it can write to the sheet and send code emails.
+   - When Google asks for permission, click **Review permissions**, choose your account, then **Advanced → Go to (project) → Allow**.
    - Open **Execution log** and copy the **webhook key** it prints. Keep it private.
+   - Your sheet now has two tabs: **Bookings** and **Summary**.
 5. Click **Deploy → New deployment**, click the ⚙️ icon and choose **Web app**:
    - Execute as: **Me**
    - Who has access: **Anyone**
    - Click **Deploy** and copy the **Web app URL** (it ends in `/exec`).
-6. Send the **Web app URL** (not the key) so it can be added to the website. Or paste it yourself into `BACKEND_URL` in `index.html`.
 
-## 2. Add the webhook in Cal ID
+### b) Connect Cal ID to the sheet
 
-Go to **Settings → Developer → Webhooks → New**:
+In Cal ID, go to **Settings → Developer → Webhooks → New**:
 
 - **Subscriber URL:** `<Web app URL>?key=<webhook key>`
   Example: `https://script.google.com/macros/s/AKfy.../exec?key=3f9a...`
-- **Triggers:** Booking Created, Booking Paid, Booking Payment Initiated, Booking Rescheduled, Booking Cancelled. Booking Rejected and Booking Requested are optional.
-- **Secret:** leave it empty. The key in the URL does this job, because Apps Script can't read signature headers.
+- **Triggers:** Booking Created, Booking Paid, Booking Payment Initiated, Booking Rescheduled, Booking Cancelled.
+- **Secret:** leave it empty. The key in the URL protects it.
 - **Payload template:** leave it at the default.
 - Save. Cal ID may show the "Ping test" as failed or redirected. That's normal for Google Apps Script.
 
-## 3. Turn on the redirect for both events in Cal ID
+## What the sheet shows
 
-For **each** event (Strategy & Mentorship, and Grand Test Analysis):
+**Bookings tab** (one row per booking, updated automatically):
+Booking ID · Status (Confirmed / Cancelled / Rescheduled / Awaiting payment) · Payment (Paid / Pending / Free) · Session · Session date and time (IST) · Name · Email · Phone · Amount (₹) · Meet link · Booked on · Last updated · Notes (cancel reason, reschedules)
 
-1. Open the event and go to **Advanced**.
-2. Turn on **Redirect on booking** (also called "Redirect to a custom URL after a successful booking").
-3. Set the URL to `https://drleenasanju.in/`. Until the domain is connected, use your `https://<project>.pages.dev/` address instead.
-4. Keep **Forward parameters** turned **ON**. The popup needs these to show the date and time.
-5. Click **Save**.
+**Summary tab** (calculates itself):
+Total bookings · Confirmed · Cancelled · Paid · Revenue · Upcoming sessions · Booked this month · Count per session
 
-## 4. Test it
+## Test it
 
-Make one real booking, paying the small amount, then check each of these:
+Make one real booking. You should see:
 
-- After payment you return to the website and see **Booking confirmed!** with the date, the time and "Please join 5 minutes before…".
-- A row appears in the **Bookings** sheet with Status = Confirmed and Payment = Paid.
-- **My bookings** shows the booking. On another device, type the booking email; a code arrives by email, and the booking shows up.
+1. The confirmation popup on the website.
+2. A new row in **Bookings** with Status = Confirmed and Payment = Paid.
+3. Updated numbers in **Summary**.
 
-## Notes
-
-- **What the sheet stores:** Booking ID, Status, Payment, Session, Date and time (IST), Name, Email, Phone, Meet link, Amount, Notes such as cancel reasons and reschedules, plus when each row was created and last updated.
-- **Changing the script later:** go to **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. The URL stays the same.
-- **Email limit:** free Google accounts can send about 100 emails a day, and the script caps codes at 80 a day.
+Changing the script later: go to **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. The URL stays the same.

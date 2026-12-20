@@ -179,53 +179,23 @@
   footer{border-top:1px solid var(--line);padding:28px 0 100px;font-size:.88rem;color:var(--ink-soft)}
   footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-  /* ---------- dialogs (booking confirmed + my bookings) ---------- */
-  .nav-mybk svg{width:18px;height:18px;color:var(--rose)}
-  dialog.modal{border:0;padding:0;margin:auto;border-radius:24px;width:min(470px,calc(100% - 28px));max-height:calc(100dvh - 28px);background:#fff;color:var(--ink);box-shadow:0 30px 80px -20px rgba(36,24,58,.5);overflow:auto}
+  /* ---------- booking-confirmed popup ---------- */
+  dialog.modal{border:0;padding:0;margin:auto;border-radius:24px;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);background:#fff;color:var(--ink);box-shadow:0 30px 80px -20px rgba(36,24,58,.5);overflow:auto}
   dialog.modal::backdrop{background:rgba(36,24,58,.5);backdrop-filter:blur(3px)}
   dialog.modal[open]{animation:pop .28s ease}
   @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-  .modal-in{padding:30px 26px 26px;position:relative}
+  .modal-in{padding:34px 28px 28px;position:relative;text-align:center}
   .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--blush);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:1.3rem;line-height:1}
   .x:hover{background:var(--blush-2)}
-  .ok-badge{width:68px;height:68px;border-radius:50%;background:#e6f6ee;color:#0f7a4d;display:grid;place-items:center;margin:2px auto 14px;box-shadow:0 0 0 8px #f2fbf6}
+  .ok-badge{width:68px;height:68px;border-radius:50%;background:#e6f6ee;color:#0f7a4d;display:grid;place-items:center;margin:2px auto 16px;box-shadow:0 0 0 8px #f2fbf6}
   .ok-badge svg{width:34px;height:34px}
-  .confirm h2{text-align:center;font-size:1.65rem}
-  .confirm .sub{text-align:center;color:var(--ink-soft);margin:6px 0 20px}
-  .bk{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
-  .bk + .bk{margin-top:12px}
-  .bk-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-  .bk-title{font-weight:700;line-height:1.35}
-  .bk-when{display:flex;gap:8px;align-items:center;color:var(--ink-soft);font-size:.93rem;margin-top:6px}
-  .bk-when svg{width:16px;height:16px;color:var(--rose);flex:none}
-  .bk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .bk-actions .btn{padding:9px 16px;font-size:.88rem}
-  .bk-hint{font-size:.84rem;color:var(--ink-soft);margin-top:10px}
-  .pill{flex:none;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blush-2);color:var(--rose-deep);white-space:nowrap}
-  .pill.ok{background:#e6f6ee;color:#0f7a4d}
-  .pill.muted{background:#f1eef4;color:var(--ink-soft)}
-  .pill.live{background:var(--rose);color:#fff}
-  .join-note{display:flex;gap:12px;align-items:flex-start;background:var(--blush);border:1px solid var(--blush-2);border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600;color:var(--rose-deep);line-height:1.45}
+  .confirm h2{font-size:1.7rem}
+  .confirm .sub{color:var(--ink-soft);margin-top:10px}
+  .confirm .sub b{color:var(--ink)}
+  .join-note{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--blush);border:1px solid var(--blush-2);border-radius:14px;padding:14px 16px;margin-top:18px;font-weight:600;color:var(--rose-deep);line-height:1.45}
   .join-note svg{width:22px;height:22px;flex:none;margin-top:1px}
-  .modal-foot{display:flex;gap:10px;margin-top:20px}
-  .modal-foot .btn{flex:1;padding:12px 18px}
-  .small-print{font-size:.86rem;color:var(--ink-soft);margin-top:12px;text-align:center}
-  .mb-head h2{font-size:1.45rem;padding-right:40px}
-  .mb-head p{color:var(--ink-soft);font-size:.93rem;margin-top:4px}
-  .mb-list{margin-top:18px}
-  .mb-empty{text-align:center;padding:22px 10px;border:1.5px dashed var(--line);border-radius:16px;color:var(--ink-soft)}
-  .mb-empty .btn{margin-top:14px}
-  .lookup{margin-top:20px;padding:18px;background:var(--blush);border-radius:16px}
-  .lookup h3{font-size:1rem;letter-spacing:-.01em}
-  .lookup p{font-size:.88rem;color:var(--ink-soft);margin-top:4px}
-  .lk-row{display:flex;gap:8px;margin-top:12px}
-  .lk-row input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
-  .lk-row input:focus{outline:none;border-color:var(--rose)}
-  .lk-row .btn{padding:11px 16px;font-size:.9rem;white-space:nowrap}
-  .lk-msg{font-size:.86rem;margin-top:10px;color:var(--ink-soft);min-height:1em}
-  .lk-msg.err{color:#b42318}
-  .linkbtn{background:none;border:0;color:var(--rose);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;padding:0;margin-top:8px;text-decoration:underline}
-  footer button.linkbtn{margin:0;color:var(--ink-soft)}
+  .see-you{font-family:var(--hand);font-size:1.7rem;color:var(--rose);margin-top:16px;line-height:1.2}
+  .confirm .btn{width:100%;margin-top:18px}
 
   /* mobile sticky CTA */
   .sticky-cta{display:none}
@@ -253,11 +223,8 @@
     .nav-links{gap:8px}
     .nav-links .btn,.brand span{white-space:nowrap}
     .nav-links .btn.sm{padding:10px 14px;font-size:.85rem}
-    .nav-mybk{width:40px;height:40px;padding:0!important;flex:none}
-    .nav-mybk span{display:none}
     .brand{gap:8px}
     .brand span{font-size:.86rem}
-    .lk-row{flex-direction:column}
     .sessions-grid,.steps{grid-template-columns:1fr}
     .session{padding:24px}
     .session h3{padding-right:0}
@@ -307,7 +274,6 @@
       <a href="#help">How I help</a>
       <a href="#sessions">Sessions</a>
       <a href="#faq">FAQ</a>
-      <button class="btn ghost sm nav-mybk" type="button" data-open-bookings aria-label="My bookings"><svg aria-hidden="true"><use href="#i-cal"/></svg><span>My bookings</span></button>
       <a class="btn sm" href="#sessions" id="navBook">Book a session</a>
     </nav>
   </div>
@@ -462,7 +428,6 @@
         <details class="reveal"><summary>How do I pay?</summary><p>Payment is handled securely by Razorpay. You can pay with UPI, debit or credit card, or netbanking while booking your slot.</p></details>
         <details class="reveal"><summary>When is my slot confirmed?</summary><p>Your slot is confirmed as soon as your payment is complete. You'll receive a confirmation email with the Google Meet link.</p></details>
         <details class="reveal"><summary>Where does the session happen?</summary><p>All sessions are live, 1-on-1 video calls on Google Meet. Just open the link from your confirmation email at the booked time.</p></details>
-        <details class="reveal"><summary>Where can I see my bookings?</summary><p>Tap <b>My bookings</b> at the top of this page. Bookings made on this device appear instantly, and you can see bookings from any device by verifying your email. Please join 5 minutes before your scheduled time.</p></details>
         <details class="reveal"><summary>What should I keep ready for the session?</summary><p>Your recent GT or mock scores, your current study schedule and the resources you use. Bring a list of the questions you want answered so we can make the most of our time.</p></details>
       </div>
     </div>
@@ -483,7 +448,7 @@
 <footer>
   <div class="container">
     <span>© 2026 Dr. Leena Sanju Gurrampati · NEET PG 2026 AIR 1343</span>
-    <span><button class="linkbtn" type="button" data-open-bookings>My bookings</button> · Mentorship and exam guidance only.</span>
+    <span>Mentorship and exam guidance only.</span>
   </div>
 </footer>
 
@@ -494,41 +459,11 @@
   <div class="modal-in confirm">
     <button class="x" type="button" data-close aria-label="Close">×</button>
     <div class="ok-badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
-    <h2 id="confirmTitle">Booking confirmed!</h2>
-    <p class="sub" id="confirmSub">Your session is booked. See you soon!</p>
-    <div id="confirmCard"></div>
-    <div class="join-note"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Please join 5 minutes before your scheduled date and time.</span></div>
-    <p class="small-print" id="confirmMail">Your Google Meet link has been sent to your email and added to your calendar invite.</p>
-    <div class="modal-foot">
-      <button class="btn ghost" type="button" data-open-bookings>My bookings</button>
-      <button class="btn" type="button" data-close>Done</button>
-    </div>
-  </div>
-</dialog>
-
-<!-- My bookings -->
-<dialog class="modal" id="bookingsDlg" aria-labelledby="mbTitle">
-  <div class="modal-in">
-    <button class="x" type="button" data-close aria-label="Close">×</button>
-    <div class="mb-head">
-      <h2 id="mbTitle">My bookings</h2>
-      <p>Please join 5 minutes before your scheduled time.</p>
-    </div>
-    <div class="mb-list" id="mbList"></div>
-    <div class="lookup" id="lookup" hidden>
-      <h3 id="lkTitle">Booked on another phone or laptop?</h3>
-      <p>Enter the email you used while booking. We'll email you a 6-digit code to show all your bookings.</p>
-      <form class="lk-row" id="lkEmailForm">
-        <input type="email" id="lkEmail" placeholder="you@example.com" autocomplete="email" required aria-label="Email used for booking">
-        <button class="btn" type="submit">Send code</button>
-      </form>
-      <form class="lk-row" id="lkCodeForm" hidden>
-        <input type="text" id="lkCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code" required aria-label="6-digit code">
-        <button class="btn" type="submit">Show bookings</button>
-      </form>
-      <button class="linkbtn" type="button" id="lkBack" hidden>Use a different email</button>
-      <p class="lk-msg" id="lkMsg" role="status"></p>
-    </div>
+    <h2 id="confirmTitle">Your booking is confirmed!</h2>
+    <p class="sub" id="confirmSub">You can check the details and timings of your session in your <b>email</b>.</p>
+    <div class="join-note"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Please join 5 minutes before your scheduled time.</span></div>
+    <p class="see-you">See you in the class!</p>
+    <button class="btn" type="button" data-close>Done</button>
   </div>
 </dialog>
 
@@ -541,9 +476,6 @@
     strategy: "https://cal.id/leenasanju/coaching-strategy-mentorship",
     gt:       "https://cal.id/leenasanju/coaching-grand-test-analysis"
   };
-  // Google Sheets backend: paste the Apps Script "Web app" URL (ends in /exec).
-  // Leave empty to show only bookings made on this device.
-  const BACKEND_URL = "";
   // =============================
 
   document.querySelectorAll('[data-book]').forEach(a => {
@@ -567,134 +499,18 @@
   }), {rootMargin:'0px 0px -8% 0px'}) : null;
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
-  // ================= bookings =================
-  const TZ = 'Asia/Kolkata', STORE = 'ls_bookings_v1', LAST_EMAIL = 'ls_email_v1';
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const validDate = s => s && !isNaN(new Date(s));
-  const fmtDate = s => new Intl.DateTimeFormat('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:TZ}).format(new Date(s));
-  const fmtTime = s => new Intl.DateTimeFormat('en-IN', {hour:'numeric', minute:'2-digit', hour12:true, timeZone:TZ}).format(new Date(s)).toUpperCase();
-  const prettyTitle = t => /grand|\bgt\b/i.test(t || '') ? 'Grand Test Analysis Session'
-                         : /strategy|mentor/i.test(t || '') ? 'Strategy & Mentorship Session' : (t || 'Mentorship session');
-  const isUrl = s => /^https:\/\//i.test(s || '');
-  const manageUrl = uid => 'https://cal.id/booking/' + encodeURIComponent(uid);
-
-  const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch { return []; } };
-  const save = list => { try { localStorage.setItem(STORE, JSON.stringify(list)); } catch {} };
-  const upsert = items => {
-    const map = new Map(load().map(b => [b.uid, b]));
-    items.forEach(b => b && b.uid && map.set(b.uid, {...map.get(b.uid), ...Object.fromEntries(Object.entries(b).filter(([, v]) => v !== '' && v != null))}));
-    save([...map.values()]);
-  };
-
-  function state(b) {
-    const now = Date.now(), s = new Date(b.start).getTime(), e = validDate(b.end) ? new Date(b.end).getTime() : s + 45 * 60e3;
-    const st = (b.status || '').toLowerCase();
-    if (st.includes('cancel') || st.includes('reject')) return {label:'Cancelled', cls:'muted', active:false};
-    if (st.includes('resched')) return {label:'Rescheduled', cls:'muted', active:false};
-    if (st.startsWith('await') || st.includes('pending')) return {label: st.includes('confirm') ? 'Pending' : 'Payment pending', cls:'', active:false};
-    if (!validDate(b.start)) return {label:'Booked', cls:'ok', active:true};
-    if (now > e) return {label:'Completed', cls:'muted', active:false};
-    if (now >= s - 10 * 60e3) return {label:'Join now', cls:'live', active:true};
-    return {label:'Upcoming', cls:'ok', active:true};
-  }
-
-  function card(b, {actions = true} = {}) {
-    const s = state(b);
-    const when = validDate(b.start)
-      ? `${fmtDate(b.start)} · ${fmtTime(b.start)}${validDate(b.end) ? ' – ' + fmtTime(b.end) : ''} IST` : 'Time shown in your confirmation email';
-    let act = '';
-    if (actions && s.active) {
-      act = `<div class="bk-actions">
-        ${isUrl(b.meet) ? `<a class="btn" href="${esc(b.meet)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-video"/></svg>Join Google Meet</a>` : ''}
-        ${b.uid ? `<a class="btn ghost" href="${esc(manageUrl(b.uid))}" target="_blank" rel="noopener">Reschedule / cancel</a>` : ''}
-      </div>${isUrl(b.meet) ? '' : '<p class="bk-hint">Your Google Meet link is in your confirmation email and calendar invite.</p>'}`;
-    }
-    return `<div class="bk"><div class="bk-top"><div class="bk-title">${esc(prettyTitle(b.title))}</div><span class="pill ${s.cls}">${s.label}</span></div>
-      <div class="bk-when"><svg aria-hidden="true"><use href="#i-cal"/></svg>${esc(when)}</div>${act}</div>`;
-  }
-
-  function renderList() {
-    const list = load().filter(b => !(b.status || '').toLowerCase().includes('resched'));
-    const t = b => validDate(b.start) ? new Date(b.start).getTime() : 0;
-    const upcoming = list.filter(b => state(b).active).sort((a, b) => t(a) - t(b));
-    const rest = list.filter(b => !state(b).active).sort((a, b) => t(b) - t(a));
-    $('mbList').innerHTML = list.length ? [...upcoming, ...rest].map(b => card(b)).join('')
-      : `<div class="mb-empty"><p>No bookings on this device yet.</p><a class="btn sm" href="#sessions" data-close>Book a session</a></div>`;
-  }
-
-  const closeAll = () => document.querySelectorAll('dialog[open]').forEach(d => d.close());
-  function openBookings() {
-    closeAll(); renderList();
-    $('lookup').hidden = !BACKEND_URL;
-    $('lkTitle').textContent = load().length ? 'Booked on another phone or laptop?' : 'Find your bookings';
-    if (!$('lkEmail').value) $('lkEmail').value = localStorage.getItem(LAST_EMAIL) || '';
-    $('bookingsDlg').showModal();
-  }
-  document.addEventListener('click', e => {
-    if (e.target.closest('[data-open-bookings]')) { e.preventDefault(); openBookings(); }
-    else if (e.target.closest('[data-close]')) { e.target.closest('dialog')?.close(); }
-  });
-  document.querySelectorAll('dialog.modal').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-
-  // --- after Cal ID redirects back with ?uid=...&startTime=... ---
-  (function handleRedirect() {
+  // ================= booking confirmed popup =================
+  // Cal ID → event → Advanced → "Redirect on booking" = https://drleenasanju.in/?booking=confirmed
+  (function () {
     const q = new URLSearchParams(location.search);
-    if (!q.get('uid') || !q.get('startTime')) {
-      if (location.hash === '#my-bookings') openBookings();
-      return;
-    }
-    const b = {
-      uid: q.get('uid'), title: q.get('title') || '', start: q.get('startTime'), end: q.get('endTime') || '',
-      name: q.get('attendeeFirstName') || (q.get('attendeeName') || '').split(' ')[0], email: q.get('email') || '',
-      meet: isUrl(q.get('location')) ? q.get('location') : '', status: 'Confirmed'
-    };
-    upsert([b]);
-    if (b.email) try { localStorage.setItem(LAST_EMAIL, b.email); } catch {}
-    history.replaceState(null, '', location.pathname);           // keep personal details out of the address bar
-    $('confirmSub').textContent = b.name ? `Thank you, ${b.name}! Your session is booked.` : 'Thank you! Your session is booked.';
-    $('confirmCard').innerHTML = card(b, {actions:false});
-    if (b.email) $('confirmMail').textContent = `Your Google Meet link has been sent to ${b.email} and added to your calendar invite.`;
-    $('confirmDlg').showModal();
+    if (q.get('booking') !== 'confirmed' && !q.get('uid')) return;
+    const name = (q.get('attendeeFirstName') || (q.get('attendeeName') || '').split(' ')[0] || '').trim();
+    if (name) document.getElementById('confirmTitle').textContent = `Thank you, ${name}! Your booking is confirmed.`;
+    history.replaceState(null, '', location.pathname);   // keep personal details out of the address bar
+    const dlg = document.getElementById('confirmDlg');
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+    dlg.showModal();
   })();
-
-  // --- look up all bookings by email (Google Sheets backend) ---
-  const lkMsg = (t, err) => { $('lkMsg').textContent = t; $('lkMsg').className = 'lk-msg' + (err ? ' err' : ''); };
-  const api = async params => {
-    const r = await fetch(BACKEND_URL + '?' + new URLSearchParams(params), {method:'GET'});
-    if (!r.ok) throw new Error('Network error');
-    return r.json();
-  };
-  const busy = (form, on) => { const btn = form.querySelector('button'); btn.disabled = on; btn.style.opacity = on ? .6 : 1; };
-  $('lkEmailForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = $('lkEmail').value.trim().toLowerCase();
-    busy(e.target, true); lkMsg('Sending code…');
-    try {
-      const res = await api({action:'sendCode', email});
-      if (!res.ok) throw new Error(res.error || 'Something went wrong');
-      try { localStorage.setItem(LAST_EMAIL, email); } catch {}
-      $('lkEmailForm').hidden = true; $('lkCodeForm').hidden = false; $('lkBack').hidden = false; $('lkCode').focus();
-      lkMsg(`If ${email} has bookings, a 6-digit code is on its way. Check your inbox (and spam).`);
-    } catch (err) { lkMsg('Could not send the code. Please try again in a minute.', true); }
-    busy(e.target, false);
-  });
-  $('lkCodeForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    busy(e.target, true); lkMsg('Checking…');
-    try {
-      const res = await api({action:'verify', email:$('lkEmail').value.trim().toLowerCase(), code:$('lkCode').value.trim()});
-      if (!res.ok) { lkMsg(res.error || 'That code did not work. Please try again.', true); busy(e.target, false); return; }
-      upsert(res.bookings || []);
-      renderList();
-      $('lkCode').value = ''; $('lkCodeForm').hidden = true; $('lkEmailForm').hidden = false; $('lkBack').hidden = true;
-      lkMsg((res.bookings || []).length ? `Found ${res.bookings.length} booking${res.bookings.length > 1 ? 's' : ''} for this email.` : 'No bookings found for this email yet.');
-    } catch (err) { lkMsg('Something went wrong. Please try again.', true); }
-    busy(e.target, false);
-  });
-  $('lkBack').addEventListener('click', () => {
-    $('lkCodeForm').hidden = true; $('lkEmailForm').hidden = false; $('lkBack').hidden = true; lkMsg(''); $('lkEmail').focus();
-  });
 </script>
 </body>
 </html>
