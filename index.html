@@ -540,7 +540,7 @@
     gt:       "https://cal.id/leenasanju/coaching-grand-test-analysis"
   };
   // Google Apps Script Web App URL (serves Resources sheet & receives feedback/bookings)
-  const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzcuCObqusiOaAdxNT6U6ZZKMRir-O3pMvUr4HNVdTOKJ-wCQF7rP92E_5IQ6_p-dX3/exec";
+  const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwBaF3r4wSYN0294HoWVHMbIoMyEWEsN2Q3zW6ATWOX3EyneWSD9tyvFW5utHvBN2LN/exec";
   // =============================
 
   document.querySelectorAll('[data-book]').forEach(a => {
@@ -623,7 +623,26 @@
     const grid = document.getElementById('resGrid');
     const filters = document.getElementById('resFilters');
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const safeUrl = s => /^https?:\/\//i.test(String(s || '').trim()) ? String(s).trim() : '';
+    const safeUrl = s => {
+      let raw = String(s || '').trim();
+      if (!/^https?:\/\//i.test(raw)) return '';
+      try {
+        const u = new URL(raw);
+        if (/^l\.instagram\.com$/i.test(u.hostname)) {
+          const target = u.searchParams.get('u');
+          if (target && /^https?:\/\//i.test(target)) {
+            const inner = new URL(target);
+            [...inner.searchParams.keys()].forEach(k => {
+              if (/^(fbclid|utm_)/i.test(k)) inner.searchParams.delete(k);
+            });
+            return inner.toString();
+          }
+        }
+        return u.toString();
+      } catch {
+        return raw;
+      }
+    };
 
     function showEmpty() {
       filters.hidden = true;
