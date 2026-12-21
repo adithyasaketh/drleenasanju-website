@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session Feedback | Dr. Leena Sanju Gurrampati</title>
+<meta name="description" content="Share quick feedback about your 1-on-1 NEET PG mentorship session with Dr. Leena Sanju Gurrampati.">
+<meta name="theme-color" content="#fdf1f5">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#24183a;
+    --ink-soft:#5d5070;
+    --rose:#c2306c;
+    --rose-deep:#9e1f55;
+    --blush:#fdf1f5;
+    --blush-2:#f9dfe9;
+    --blush-3:#f3c6d7;
+    --card:#ffffff;
+    --line:#f0d9e3;
+    --r-lg:24px; --r-md:16px;
+    --shadow:0 1px 2px rgba(36,24,58,.04),0 12px 32px -14px rgba(158,31,85,.22);
+    --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:var(--blush);line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column;
+    background-image:radial-gradient(60rem 40rem at 85% -10%,#fbe3ec 0,transparent 60%),radial-gradient(50rem 30rem at -10% 40%,#fff6f9 0,transparent 60%)}
+  [hidden]{display:none!important}
+  a{color:inherit}
+  .container{width:min(640px,100% - 32px);margin-inline:auto}
+
+  /* nav */
+  .nav{background:rgba(253,241,245,.82);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+  .nav .inner{width:min(1120px,100% - 40px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:.95rem}
+  .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--blush-3)}
+  .back-link{text-decoration:none;font-size:.9rem;font-weight:600;color:var(--ink-soft);transition:color .15s}
+  .back-link:hover{color:var(--rose)}
+
+  main{flex:1;padding:44px 0 64px}
+  .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+  .head{text-align:center;margin-bottom:28px}
+  .head h1{font-size:clamp(1.75rem,4vw,2.3rem);letter-spacing:-.03em;margin-top:8px;line-height:1.15;font-weight:800}
+  .head p{color:var(--ink-soft);margin-top:10px;font-size:1rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:34px;box-shadow:var(--shadow)}
+  .field{margin-bottom:20px}
+  label,.field-label{display:block;font-weight:700;font-size:.93rem;margin-bottom:7px}
+  .req{color:var(--rose)}
+  .opt{font-weight:500;color:var(--ink-soft);font-size:.84rem}
+  input[type="text"],input[type="email"],select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(243,198,215,.45)}
+  textarea{resize:vertical;min-height:96px;line-height:1.55}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  /* honeypot hidden cleanly */
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  /* star rating */
+  .stars-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .stars{display:inline-flex;gap:6px}
+  .stars input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .star-btn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#d6cad8;display:grid;place-items:center;cursor:pointer;transition:transform .14s,border-color .14s,background .14s,color .14s}
+  .star-btn svg{width:24px;height:24px}
+  .star-btn:hover{transform:translateY(-2px);border-color:var(--blush-3)}
+  .star-btn.on{color:#f59e0b;border-color:#fde68a;background:#fffbeb}
+  .stars input:focus-visible + .star-btn{outline:3px solid var(--blush-3);outline-offset:2px}
+  .rate-text{font-size:.9rem;font-weight:600;color:var(--ink-soft)}
+
+  /* checkbox */
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--ink-soft);cursor:pointer;font-weight:500}
+  .consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--rose);flex:none}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit;
+    background:var(--rose);color:#fff;box-shadow:0 10px 24px -10px rgba(194,48,108,.7);transition:transform .18s,background .18s,box-shadow .18s}
+  .btn:hover{background:var(--rose-deep);transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(158,31,85,.7)}
+  .btn:disabled{opacity:.65;cursor:wait;transform:none}
+  .btn.full{width:100%}
+  .btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+  .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--rose);color:var(--rose)}
+
+  .msg{margin-top:14px;font-size:.9rem;font-weight:600;color:#b42318;text-align:center;min-height:1.2em}
+
+  /* thank you */
+  .done{text-align:center;padding:14px 0 6px}
+  .ok-badge{width:68px;height:68px;border-radius:50%;background:#e6f6ee;color:#0f7a4d;display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 0 0 8px #f2fbf6}
+  .ok-badge svg{width:34px;height:34px}
+  .done h2{font-size:1.7rem;letter-spacing:-.025em}
+  .done p{color:var(--ink-soft);margin-top:8px}
+  .hand{font-family:var(--hand);font-size:1.75rem;color:var(--rose);margin-top:14px;line-height:1.2}
+  .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 24px}
+  .soc{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.88rem;font-weight:700;text-decoration:none;color:var(--ink);box-shadow:0 4px 14px -8px rgba(36,24,58,.18);transition:transform .16s,border-color .16s}
+  .soc:hover{transform:translateY(-2px);border-color:var(--rose)}
+  .soc svg{width:17px;height:17px;flex:none}
+  .soc.ig svg{color:#d62976}
+  .soc.yt svg{color:#e60023}
+  .soc.tg svg{color:#229ed9}
+
+  footer{border-top:1px solid var(--line);padding:22px 0;font-size:.86rem;color:var(--ink-soft);text-align:center}
+
+  @media (max-width:600px){
+    main{padding:28px 0 48px}
+    .card{padding:24px 20px}
+    .row2{grid-template-columns:1fr}
+    .star-btn{width:42px;height:42px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.7.9-4.9 4.7 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6-4.9-4.7 6.7-.9L12 2.5Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 5-3 14-5.5-4-3 3 .5-4.5L17 7l-10 5.5L3 11l18-6Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="inner">
+    <a class="brand" href="/" aria-label="Dr. Leena Sanju Gurrampati, home">
+      <img src="assets/icon.jpg" alt="" width="36" height="36">
+      <span>Dr. Leena Sanju</span>
+    </a>
+    <a class="back-link" href="/">← Back to site</a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow">Session feedback</span>
+      <h1>How was your mentorship session?</h1>
+      <p>Takes less than a minute. Your honest feedback helps me guide future aspirants even better.</p>
+    </div>
+
+    <div class="card">
+      <form id="fbForm" novalidate>
+        <div class="field">
+          <span class="field-label">Overall rating <span class="req">*</span></span>
+          <div class="stars-wrap">
+            <div class="stars" role="radiogroup" aria-label="Overall rating from 1 to 5 stars" id="starGroup">
+              <label><input type="radio" name="rating" value="1" required><span class="star-btn" data-v="1" aria-label="1 star"><svg aria-hidden="true"><use href="#i-star"/></svg></span></label>
+              <label><input type="radio" name="rating" value="2"><span class="star-btn" data-v="2" aria-label="2 stars"><svg aria-hidden="true"><use href="#i-star"/></svg></span></label>
+              <label><input type="radio" name="rating" value="3"><span class="star-btn" data-v="3" aria-label="3 stars"><svg aria-hidden="true"><use href="#i-star"/></svg></span></label>
+              <label><input type="radio" name="rating" value="4"><span class="star-btn" data-v="4" aria-label="4 stars"><svg aria-hidden="true"><use href="#i-star"/></svg></span></label>
+              <label><input type="radio" name="rating" value="5"><span class="star-btn" data-v="5" aria-label="5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg></span></label>
+            </div>
+            <span class="rate-text" id="rateText">Tap a star</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="fbName">Your name <span class="req">*</span></label>
+            <input type="text" id="fbName" name="name" maxlength="120" autocomplete="name" placeholder="Dr. / Your name" required>
+          </div>
+          <div class="field">
+            <label for="fbEmail">Email <span class="opt">(optional)</span></label>
+            <input type="email" id="fbEmail" name="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fbSession">Session attended <span class="req">*</span></label>
+          <select id="fbSession" name="session" required>
+            <option value="Strategy & Mentorship Session">Strategy &amp; Mentorship Session (45 min)</option>
+            <option value="Grand Test Analysis Session">Grand Test Analysis Session (30 min)</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fbHelped">What helped you the most? <span class="req">*</span></label>
+          <textarea id="fbHelped" name="helped" maxlength="2000" placeholder="Share a takeaway, clarity you gained, or how the session helped your prep…" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fbSuggest">Any suggestions to improve? <span class="opt">(optional)</span></label>
+          <textarea id="fbSuggest" name="suggestions" maxlength="2000" placeholder="Anything you'd like me to cover more or do differently?"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="consent">
+            <input type="checkbox" id="fbFeature" name="canFeature">
+            <span>You can share my feedback as a student review on drleenasanju.in</span>
+          </label>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="fbWebsite">Website</label>
+          <input type="text" id="fbWebsite" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="btn full" type="submit" id="fbSubmit">Submit feedback</button>
+        <p class="msg" id="fbMsg" role="alert"></p>
+      </form>
+
+      <div class="done" id="fbDone" hidden>
+        <div class="ok-badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h2>Thank you for your feedback!</h2>
+        <p>It really means a lot. Wishing you the very best for your NEET PG preparation!</p>
+        <p class="hand">Keep going, you've got this ♡</p>
+        <div class="socials" aria-label="Stay connected">
+          <a class="soc ig" data-app="instagram" href="https://www.instagram.com/leenasanju_gurrampati/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+          <a class="soc yt" data-app="youtube" href="https://www.youtube.com/@leenasanjug" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a>
+          <a class="soc tg" data-app="telegram" href="https://t.me/neetpgwithleenasanju" target="_blank" rel="noopener" title="NEET PG with Leena Sanju"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
+        </div>
+        <a class="btn ghost full" href="/">Back to drleenasanju.in</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 Dr. Leena Sanju Gurrampati · NEET PG 2026 AIR 1343</footer>
+
+<script>
+  const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzcuCObqusiOaAdxNT6U6ZZKMRir-O3pMvUr4HNVdTOKJ-wCQF7rP92E_5IQ6_p-dX3/exec";
+
+  // Social app deep links on mobile
+  const SOCIALS = {
+    instagram: {
+      web: 'https://www.instagram.com/leenasanju_gurrampati/',
+      androidIntent: 'intent://instagram.com/_u/leenasanju_gurrampati/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2Fleenasanju_gurrampati%2F;end',
+      iosApp: 'instagram://user?username=leenasanju_gurrampati'
+    },
+    youtube: {
+      web: 'https://www.youtube.com/@leenasanjug',
+      androidIntent: 'intent://www.youtube.com/@leenasanjug#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=https%3A%2F%2Fwww.youtube.com%2F%40leenasanjug;end',
+      iosApp: 'youtube://www.youtube.com/@leenasanjug'
+    },
+    telegram: {
+      web: 'https://t.me/neetpgwithleenasanju',
+      androidIntent: 'intent://t.me/neetpgwithleenasanju#Intent;package=org.telegram.messenger;scheme=https;S.browser_fallback_url=https%3A%2F%2Ft.me%2Fneetpgwithleenasanju;end',
+      iosApp: 'tg://resolve?domain=neetpgwithleenasanju'
+    }
+  };
+
+  function initSocialLinks() {
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isInApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|wv\)/i.test(ua);
+    const isFirefox = /Firefox/i.test(ua);
+    document.querySelectorAll('a[data-app]').forEach(a => {
+      const cfg = SOCIALS[a.dataset.app];
+      if (!cfg) return;
+      if (isAndroid && !isInApp && !isFirefox) {
+        a.href = cfg.androidIntent;
+        a.removeAttribute('target');
+      } else if (isIOS && !isInApp) {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          let hidden = false;
+          const onHide = () => { hidden = true; };
+          const onVis = () => { if (document.visibilityState === 'hidden') hidden = true; };
+          window.addEventListener('pagehide', onHide, { once: true });
+          document.addEventListener('visibilitychange', onVis, { once: true });
+          const timer = setTimeout(() => {
+            window.removeEventListener('pagehide', onHide);
+            document.removeEventListener('visibilitychange', onVis);
+            if (!hidden && document.visibilityState !== 'hidden') location.href = cfg.web;
+          }, 1200);
+          window.addEventListener('pagehide', () => clearTimeout(timer), { once: true });
+          location.href = cfg.iosApp;
+        });
+      }
+    });
+  }
+  initSocialLinks();
+
+  // Prefill from query string (?name=...&email=...&session=...)
+  const q = new URLSearchParams(location.search);
+  const nameEl = document.getElementById('fbName');
+  const emailEl = document.getElementById('fbEmail');
+  const sessionEl = document.getElementById('fbSession');
+  if (q.get('name')) nameEl.value = q.get('name').slice(0, 120);
+  if (q.get('email')) emailEl.value = q.get('email').slice(0, 254);
+  const sessParam = (q.get('session') || '').toLowerCase();
+  if (/grand|\bgt\b/.test(sessParam)) sessionEl.value = 'Grand Test Analysis Session';
+  else if (/strategy|mentor/.test(sessParam)) sessionEl.value = 'Strategy & Mentorship Session';
+  else if (sessParam === 'other') sessionEl.value = 'Other';
+
+  // Interactive star rating
+  const labels = { 1: 'Needs work', 2: 'Okay', 3: 'Good', 4: 'Very helpful', 5: 'Super helpful!' };
+  const starBtns = [...document.querySelectorAll('.star-btn')];
+  const rateText = document.getElementById('rateText');
+  const paintStars = n => {
+    starBtns.forEach(b => b.classList.toggle('on', Number(b.dataset.v) <= n));
+    rateText.textContent = labels[n] || 'Tap a star';
+  };
+  document.querySelectorAll('input[name="rating"]').forEach(r => {
+    r.addEventListener('change', () => paintStars(Number(r.value)));
+  });
+
+  // Submit feedback
+  const form = document.getElementById('fbForm');
+  const btn = document.getElementById('fbSubmit');
+  const msg = document.getElementById('fbMsg');
+  const done = document.getElementById('fbDone');
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    msg.textContent = '';
+
+    const checked = document.querySelector('input[name="rating"]:checked');
+    const rating = checked ? Number(checked.value) : 0;
+    const name = nameEl.value.trim();
+    const email = emailEl.value.trim();
+    const session = sessionEl.value;
+    const helped = document.getElementById('fbHelped').value.trim();
+    const suggestions = document.getElementById('fbSuggest').value.trim();
+    const canFeature = document.getElementById('fbFeature').checked;
+    const website = document.getElementById('fbWebsite').value;
+
+    if (!rating) { msg.textContent = 'Please select a star rating.'; return; }
+    if (!name) { msg.textContent = 'Please enter your name.'; nameEl.focus(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Please enter a valid email address, or leave it blank.'; emailEl.focus(); return; }
+    if (!helped) { msg.textContent = 'Please share what helped you the most.'; document.getElementById('fbHelped').focus(); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+    try {
+      const res = await fetch(BACKEND_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'feedback', name, email, session, rating, helped, suggestions, canFeature, website })
+      });
+      let data = null;
+      try { data = await res.json(); } catch {}
+      if (!res.ok || !data || !data.ok) {
+        throw new Error((data && data.error) || 'Could not save your feedback right now. Please try again in a minute.');
+      }
+      form.hidden = true;
+      done.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      msg.textContent = err && err.message ? err.message : 'Something went wrong. Please try again in a minute.';
+      btn.disabled = false;
+      btn.textContent = 'Submit feedback';
+    }
+  });
+</script>
+</body>
+</html>

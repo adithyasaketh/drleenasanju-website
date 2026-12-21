@@ -176,8 +176,43 @@
   .final-card h2 .hand{display:block;font-size:1.35em;margin-top:4px}
   .final-card p{color:var(--ink-soft);margin:14px auto 28px;max-width:520px}
 
+  /* ---------- socials ---------- */
+  .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .soc{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.88rem;font-weight:700;text-decoration:none;color:var(--ink);box-shadow:0 4px 14px -8px rgba(36,24,58,.18);transition:transform .16s,border-color .16s,box-shadow .16s}
+  .soc:hover{transform:translateY(-2px);border-color:var(--rose);box-shadow:0 8px 18px -10px rgba(194,48,108,.45)}
+  .soc:focus-visible{outline:3px solid var(--blush-3);outline-offset:3px}
+  .soc svg{width:17px;height:17px;flex:none}
+  .soc.ig svg{color:#d62976}
+  .soc.yt svg{color:#e60023}
+  .soc.tg svg{color:#229ed9}
+
+  /* ---------- resources ---------- */
+  .res-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .res-tab{border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);padding:8px 16px;border-radius:999px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .15s}
+  .res-tab:hover{border-color:var(--rose);color:var(--rose)}
+  .res-tab.active{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 8px 18px -10px rgba(194,48,108,.65)}
+  .res-tab:focus-visible{outline:3px solid var(--blush-3);outline-offset:2px}
+  .res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .res-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+  .res-card:hover{transform:translateY(-3px);border-color:var(--blush-3);box-shadow:0 1px 2px rgba(36,24,58,.04),0 18px 34px -18px rgba(158,31,85,.35)}
+  .res-cat{align-self:flex-start;font-size:.73rem;font-weight:700;letter-spacing:.03em;color:var(--rose-deep);background:var(--blush-2);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+  .res-card h3{font-size:1.12rem;letter-spacing:-.015em;line-height:1.3}
+  .res-card p{color:var(--ink-soft);font-size:.93rem;margin-top:8px;flex:1}
+  .res-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:700;font-size:.92rem;color:var(--rose);text-decoration:none}
+  .res-link:hover{color:var(--rose-deep);text-decoration:underline}
+  .res-link svg{width:16px;height:16px}
+  .res-skel{height:168px;border-radius:var(--r-md);background:linear-gradient(90deg,#fff 25%,var(--blush-2) 50%,#fff 75%);background-size:200% 100%;border:1px solid var(--line);animation:shimmer 1.3s ease-in-out infinite}
+  @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+  .res-empty{grid-column:1/-1;background:var(--card);border:1.5px dashed var(--blush-3);border-radius:var(--r-lg);padding:34px 24px;text-align:center;color:var(--ink-soft)}
+  .res-empty h3{font-size:1.18rem;color:var(--ink);margin-bottom:6px}
+  .res-empty .btn{margin-top:16px}
+
   footer{border-top:1px solid var(--line);padding:28px 0 100px;font-size:.88rem;color:var(--ink-soft)}
-  footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer .container{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .footer-links{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  .footer-links a{text-decoration:none;font-weight:600;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px;transition:color .15s}
+  .footer-links a:hover{color:var(--rose)}
+  .footer-links svg{width:15px;height:15px}
 
   /* ---------- booking-confirmed popup ---------- */
   dialog.modal{border:0;padding:0;margin:auto;border-radius:24px;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);background:#fff;color:var(--ink);box-shadow:0 30px 80px -20px rgba(36,24,58,.5);overflow:auto}
@@ -208,7 +243,7 @@
   @media (max-width:960px){
     .hero .container{grid-template-columns:1fr;gap:44px;text-align:center}
     .hero .lead{margin-inline:auto}
-    .hero-ctas,.hero-note{justify-content:center}
+    .hero-ctas,.hero-note,.socials{justify-content:center}
     .portrait{order:-1;width:min(340px,86%)}
     .float.rank{left:-14px;bottom:24px}
     .float.hand-note{right:-10px;top:20px;font-size:1.1rem}
@@ -260,6 +295,10 @@
     <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Z"/><path d="M12 6v14"/></symbol>
     <symbol id="i-mind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 5-3 14-5.5-4-3 3 .5-4.5L17 7l-10 5.5L3 11l18-6Z"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></symbol>
   </defs>
 </svg>
 
@@ -273,6 +312,7 @@
       <a href="#story">My story</a>
       <a href="#help">How I help</a>
       <a href="#sessions">Sessions</a>
+      <a href="#resources">Resources</a>
       <a href="#faq">FAQ</a>
       <a class="btn sm" href="#sessions" id="navBook">Book a session</a>
     </nav>
@@ -294,6 +334,11 @@
           <a class="btn ghost" href="#story" id="heroStory">Read my story</a>
         </div>
         <p class="hero-note"><svg aria-hidden="true"><use href="#i-video"/></svg> Live 1-on-1 sessions on Google Meet</p>
+        <div class="socials" aria-label="Social links">
+          <a class="soc ig" data-app="instagram" href="https://www.instagram.com/leenasanju_gurrampati/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+          <a class="soc yt" data-app="youtube" href="https://www.youtube.com/@leenasanjug" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a>
+          <a class="soc tg" data-app="telegram" href="https://t.me/neetpgwithleenasanju" target="_blank" rel="noopener" title="NEET PG with Leena Sanju"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
+        </div>
       </div>
       <div class="portrait">
         <div class="frame">
@@ -359,6 +404,22 @@
     </div>
   </section>
 
+  <!-- RESOURCES -->
+  <section id="resources" aria-labelledby="res-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Free resources</span>
+        <h2 id="res-title">Study resources &amp; notes</h2>
+        <p>Curated PDFs, checklists and study guides — updated directly by Dr. Leena.</p>
+      </div>
+      <div class="res-filters" id="resFilters" role="tablist" aria-label="Filter resources by category" hidden></div>
+      <div class="res-grid" id="resGrid" aria-live="polite">
+        <div class="res-skel" aria-hidden="true"></div>
+        <div class="res-skel" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- STORY -->
   <section class="story" id="story">
     <div class="container">
@@ -368,12 +429,9 @@
         <p class="sig">And trust me, I've been there too!<small>Dr. Leena Sanju Gurrampati · NEET PG 2026 AIR 1343</small></p>
       </div>
       <div class="story-body reveal">
-        <p>I'm Dr. Leena Sanju Gurrampati, and I secured AIR 1343 in NEET PG 2026.</p>
-        <p>My journey wasn't an overnight success. I went from AIR 111138 in NEET PG 2025 to AIR 1343 in NEET PG 2026. This one year of preparation taught me much more than just academics. It taught me the importance of consistency, effective revision, the right resources, smart MCQ practice, analysing mistakes and, most importantly, having the right mindset.</p>
-        <p>Having experienced both the struggles of an aspirant and the transformation that comes with the right approach, I understand how overwhelming this preparation journey can be. There are days when you feel stuck, confused about what to study next, unsure about your revision strategy or simply in need of someone who can guide you in the right direction.</p>
-        <div class="pull">Because I know… this journey can feel overwhelming. And trust me, I've been there too!</div>
-        <p>That's exactly why I decided to start this 1-on-1 mentorship programme: to provide the guidance and support that I once wished I had during my preparation.</p>
-        <p>I know every aspirant has a dream rank, and I want to help you work towards yours with clarity, confidence and the right guidance. You don't have to figure everything out on your own. I've been where you are, and I'm here to guide you through it.</p>
+        <p>My journey from <b>AIR 111138 in NEET PG 2025</b> to <b>AIR 1343 in NEET PG 2026</b> wasn't an overnight success. That one year taught me what truly moves the needle: consistency, effective revision, the right resources, smart MCQ practice, analysing mistakes and the right mindset.</p>
+        <div class="pull">I know how overwhelming this preparation can feel — and trust me, I've been there too!</div>
+        <p>I started this 1-on-1 mentorship to give you the clarity and guidance I once wished I had. You don't have to figure everything out alone — let's work towards your dream rank together.</p>
       </div>
     </div>
   </section>
@@ -448,7 +506,12 @@
 <footer>
   <div class="container">
     <span>© 2026 Dr. Leena Sanju Gurrampati · NEET PG 2026 AIR 1343</span>
-    <span>Mentorship and exam guidance only.</span>
+    <div class="footer-links" aria-label="Footer links">
+      <a href="#resources">Resources</a>
+      <a data-app="instagram" href="https://www.instagram.com/leenasanju_gurrampati/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+      <a data-app="youtube" href="https://www.youtube.com/@leenasanjug" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a>
+      <a data-app="telegram" href="https://t.me/neetpgwithleenasanju" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>NEET PG with Leena Sanju</a>
+    </div>
   </div>
 </footer>
 
@@ -476,11 +539,67 @@
     strategy: "https://cal.id/leenasanju/coaching-strategy-mentorship",
     gt:       "https://cal.id/leenasanju/coaching-grand-test-analysis"
   };
+  // Google Apps Script Web App URL (serves Resources sheet & receives feedback/bookings)
+  const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzcuCObqusiOaAdxNT6U6ZZKMRir-O3pMvUr4HNVdTOKJ-wCQF7rP92E_5IQ6_p-dX3/exec";
   // =============================
 
   document.querySelectorAll('[data-book]').forEach(a => {
     a.href = BOOKING[a.dataset.book] || PROFILE;   // plain links: never blocked as pop-ups
   });
+
+  // Mobile deep links so Instagram, YouTube & Telegram open directly in the native app
+  const SOCIALS = {
+    instagram: {
+      web: 'https://www.instagram.com/leenasanju_gurrampati/',
+      androidIntent: 'intent://instagram.com/_u/leenasanju_gurrampati/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2Fleenasanju_gurrampati%2F;end',
+      iosApp: 'instagram://user?username=leenasanju_gurrampati'
+    },
+    youtube: {
+      web: 'https://www.youtube.com/@leenasanjug',
+      androidIntent: 'intent://www.youtube.com/@leenasanjug#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=https%3A%2F%2Fwww.youtube.com%2F%40leenasanjug;end',
+      iosApp: 'youtube://www.youtube.com/@leenasanjug'
+    },
+    telegram: {
+      web: 'https://t.me/neetpgwithleenasanju',
+      androidIntent: 'intent://t.me/neetpgwithleenasanju#Intent;package=org.telegram.messenger;scheme=https;S.browser_fallback_url=https%3A%2F%2Ft.me%2Fneetpgwithleenasanju;end',
+      iosApp: 'tg://resolve?domain=neetpgwithleenasanju'
+    }
+  };
+
+  function initSocialLinks(root = document) {
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isInApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|wv\)/i.test(ua);
+    const isFirefox = /Firefox/i.test(ua);
+    root.querySelectorAll('a[data-app]').forEach(a => {
+      if (a.dataset.appBound) return;
+      a.dataset.appBound = '1';
+      const cfg = SOCIALS[a.dataset.app];
+      if (!cfg) return;
+      if (isAndroid && !isInApp && !isFirefox) {
+        a.href = cfg.androidIntent;
+        a.removeAttribute('target');
+      } else if (isIOS && !isInApp) {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          let hidden = false;
+          const onHide = () => { hidden = true; };
+          const onVis = () => { if (document.visibilityState === 'hidden') hidden = true; };
+          window.addEventListener('pagehide', onHide, { once: true });
+          document.addEventListener('visibilitychange', onVis, { once: true });
+          const timer = setTimeout(() => {
+            window.removeEventListener('pagehide', onHide);
+            document.removeEventListener('visibilitychange', onVis);
+            if (!hidden && document.visibilityState !== 'hidden') location.href = cfg.web;
+          }, 1200);
+          window.addEventListener('pagehide', () => clearTimeout(timer), { once: true });
+          location.href = cfg.iosApp;
+        });
+      }
+    });
+  }
+  initSocialLinks();
 
   // nav border on scroll + mobile sticky CTA after hero
   const nav = document.getElementById('nav'), sticky = document.getElementById('stickyCta');
@@ -498,6 +617,77 @@
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), {rootMargin:'0px 0px -8% 0px'}) : null;
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  // ================= live resources from Google Sheet =================
+  (function () {
+    const grid = document.getElementById('resGrid');
+    const filters = document.getElementById('resFilters');
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const safeUrl = s => /^https?:\/\//i.test(String(s || '').trim()) ? String(s).trim() : '';
+
+    function showEmpty() {
+      filters.hidden = true;
+      grid.innerHTML = `<div class="res-empty">
+        <h3>Resources are being updated</h3>
+        <p>Fresh PDFs, revision checklists and study notes will appear right here. In the meantime, join the Telegram channel for daily updates.</p>
+        <a class="btn sm" data-app="telegram" href="https://t.me/neetpgwithleenasanju" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Join NEET PG with Leena Sanju</a>
+      </div>`;
+      initSocialLinks(grid);
+    }
+
+    function renderCards(items) {
+      grid.innerHTML = items.map(item => {
+        const url = safeUrl(item.link);
+        return `<article class="res-card">
+          ${item.category ? `<span class="res-cat">${esc(item.category)}</span>` : ''}
+          <h3>${esc(item.title || 'Study resource')}</h3>
+          ${item.description ? `<p>${esc(item.description)}</p>` : ''}
+          ${url ? `<a class="res-link" href="${esc(url)}" target="_blank" rel="noopener">Open resource <svg aria-hidden="true"><use href="#i-ext"/></svg></a>` : ''}
+        </article>`;
+      }).join('');
+    }
+
+    if (!BACKEND_URL) { showEmpty(); return; }
+
+    const ac = 'AbortController' in window ? new AbortController() : null;
+    const timer = ac ? setTimeout(() => ac.abort(), 8000) : null;
+
+    fetch(BACKEND_URL + '?action=resources', ac ? { signal: ac.signal } : {})
+      .then(r => r.text())
+      .then(txt => {
+        if (timer) clearTimeout(timer);
+        let data = null;
+        try { data = JSON.parse(txt); } catch {}
+        if (!data || !data.ok || !Array.isArray(data.resources) || !data.resources.length) {
+          showEmpty();
+          return;
+        }
+        const all = data.resources;
+        const cats = [...new Set(all.map(x => String(x.category || '').trim()).filter(Boolean))];
+        if (cats.length >= 2) {
+          filters.innerHTML = ['All', ...cats].map((c, i) =>
+            `<button class="res-tab${i === 0 ? ' active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`
+          ).join('');
+          filters.hidden = false;
+          filters.addEventListener('click', e => {
+            const btn = e.target.closest('.res-tab');
+            if (!btn) return;
+            const cat = btn.dataset.cat;
+            filters.querySelectorAll('.res-tab').forEach(t => {
+              const on = t === btn;
+              t.classList.toggle('active', on);
+              t.setAttribute('aria-selected', on);
+            });
+            renderCards(cat === 'All' ? all : all.filter(x => String(x.category || '').trim() === cat));
+          });
+        }
+        renderCards(all);
+      })
+      .catch(() => {
+        if (timer) clearTimeout(timer);
+        showEmpty();
+      });
+  })();
 
   // ================= booking confirmed popup =================
   // Cal ID → event → Advanced → "Redirect on booking" = https://drleenasanju.in/?booking=confirmed

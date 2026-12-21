@@ -1,15 +1,25 @@
 /**
- * Dr. Leena Sanju: bookings log (Google Sheets + Google Apps Script)
+ * Dr. Leena Sanju: bookings, resources & feedback backend (Google Sheets + Apps Script)
  *
- * Cal ID sends a webhook for every booking event. This script keeps ONE row per booking
- * in the "Bookings" tab, and a "Summary" tab shows the totals (bookings, paid, cancelled,
- * revenue, per session, this month, upcoming).
+ * 1. Bookings + Summary tabs: Cal ID webhooks keep ONE row per booking in "Bookings"
+ *    (plus any custom pre-booking question answers appended to Notes) and auto-calculate
+ *    totals in "Summary".
+ * 2. Resources tab (gid=46787066): GET ?action=resources returns visible study resources
+ *    as JSON so drleenasanju.in/#resources updates automatically when you edit the sheet.
+ * 3. Feedback tab (gid=1702505915): POST { type: "feedback", ... } from
+ *    drleenasanju.in/feedback saves student feedback (and Cal ID FORM_SUBMITTED webhooks
+ *    also log here).
  *
  * Setup steps are in backend/SETUP.md. No passwords or API keys live in this file.
  */
 
 const SHEET_NAME = 'Bookings';
 const SUMMARY_NAME = 'Summary';
+const EXTERNAL_SHEET_ID = '1Mp184RKb-nUCnEmD6os2y-s98pcUpJNg0TPSnpb10nI';
+const RESOURCES_GID = 46787066;
+const RESOURCES_NAME = 'Resources';
+const FEEDBACK_GID = 1702505915;
+const FEEDBACK_NAME = 'Feedback';
 const TZ = 'Asia/Kolkata';
 
 const HEADERS = ['Booking ID', 'Status', 'Payment', 'Session', 'Session date (IST)', 'Time (IST)', 'Name', 'Email',
@@ -18,6 +28,10 @@ const COL = {};
 HEADERS.forEach(function (h, i) { COL[h] = i; });   // 0-based index
 const letter = function (h) { return String.fromCharCode(65 + COL[h]); };
 
+const RESOURCE_HEADERS = ['Title', 'Category', 'Description', 'Link', 'Show'];
+const FEEDBACK_HEADERS = ['Submitted on', 'Name', 'Email', 'Session', 'Rating (1-5)', 'What helped most',
+  'Suggestions', 'Can feature?', 'Source'];
+
 // ---------------------------------------------------------------- setup
 
 /** Run this once from the Apps Script editor (select "setup" → Run). */
@@ -25,6 +39,8 @@ function setup() {
   SpreadsheetApp.getActiveSpreadsheet().setSpreadsheetTimeZone(TZ);
   sheet_();
   summary_();
+  ensureResourcesSheet_();
+  ensureFeedbackSheet_();
   Logger.log('Setup done.\nYour webhook key is:  ' + secret_() +
     '\nCal ID Subscriber URL = <your Web app URL>?key=' + secret_());
 }
@@ -74,6 +90,66 @@ function summary_() {
   s.setColumnWidth(1, 220); s.setColumnWidth(2, 120);
 }
 
+/** Find a tab by gid (active sheet first, then external sheet ID), then by name. */
+function sheetByGidOrName_(gid, name, createIfMissing) {
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  const findById = function (ss) {
+    const sheets = ss.getSheets();
+    for (let i = 0; i < sheets.length; i++) {
+      if (sheets[i].getSheetId() === gid) return sheets[i];
+    }
+    return null;
+  };
+  let sh = findById(active);
+  if (sh) return sh;
+  if (active.getId() !== EXTERNAL_SHEET_ID) {
+    try {
+      const ext = SpreadsheetApp.openById(EXTERNAL_SHEET_ID);
+      sh = findById(ext);
+      if (sh) return sh;
+    } catch (err) {
+      console.warn('Could not open external spreadsheet by ID:', err);
+    }
+  }
+  sh = active.getSheetByName(name);
+  if (sh) return sh;
+  if (createIfMissing) return active.insertSheet(name);
+  return null;
+}
+
+function ensureResourcesSheet_() {
+  const sh = sheetByGidOrName_(RESOURCES_GID, RESOURCES_NAME, true);
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, RESOURCE_HEADERS.length).setValues([RESOURCE_HEADERS]).setFontWeight('bold').setBackground('#fde4ee');
+    sh.setFrozenRows(1);
+    sh.setColumnWidth(1, 220);
+    sh.setColumnWidth(2, 140);
+    sh.setColumnWidth(3, 300);
+    sh.setColumnWidth(4, 280);
+    sh.setColumnWidth(5, 80);
+  }
+  return sh;
+}
+
+function ensureFeedbackSheet_() {
+  const sh = sheetByGidOrName_(FEEDBACK_GID, FEEDBACK_NAME, true);
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, FEEDBACK_HEADERS.length).setValues([FEEDBACK_HEADERS]).setFontWeight('bold').setBackground('#fde4ee');
+    sh.setFrozenRows(1);
+    sh.getRange(2, 1, Math.max(1, sh.getMaxRows() - 1), 1).setNumberFormat('d mmm yyyy, h:mm am/pm');
+    sh.setColumnWidth(1, 160);
+    sh.setColumnWidth(2, 150);
+    sh.setColumnWidth(3, 210);
+    sh.setColumnWidth(4, 200);
+    sh.setColumnWidth(5, 95);
+    sh.setColumnWidth(6, 280);
+    sh.setColumnWidth(7, 240);
+    sh.setColumnWidth(8, 100);
+    sh.setColumnWidth(9, 120);
+  }
+  return sh;
+}
+
 function secret_() {
   const props = PropertiesService.getScriptProperties();
   let s = props.getProperty('WEBHOOK_KEY');
@@ -85,27 +161,305 @@ function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function doGet() {
-  return ContentService.createTextOutput('Dr. Leena Sanju bookings log is running.');
+function cleanText_(s, maxLen) {
+  return String(s == null ? '' : s).trim().slice(0, maxLen || 2000);
 }
 
-// ---------------------------------------------------------------- Cal ID webhooks
+function isHttpUrl_(s) {
+  return /^https?:\/\/\S+$/i.test(String(s || '').trim());
+}
+
+// ---------------------------------------------------------------- GET (resources + health)
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.action === 'resources') {
+    try {
+      return json_(getResources_(p.nocache === '1'));
+    } catch (err) {
+      console.error('resources error:', err);
+      return json_({ ok: false, error: 'Could not load resources.' });
+    }
+  }
+  return ContentService.createTextOutput('Dr. Leena Sanju bookings, resources & feedback backend is running.');
+}
+
+function getResources_(noCache) {
+  const cache = CacheService.getScriptCache();
+  if (!noCache) {
+    const cached = cache.get('resources_v1');
+    if (cached) return JSON.parse(cached);
+  }
+  const sh = sheetByGidOrName_(RESOURCES_GID, RESOURCES_NAME, false);
+  if (!sh || sh.getLastRow() === 0 || sh.getLastColumn() === 0) {
+    const empty = { ok: true, resources: [] };
+    cache.put('resources_v1', JSON.stringify(empty), 60);
+    return empty;
+  }
+  const range = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn());
+  const vals = range.getDisplayValues();
+  const rich = range.getRichTextValues();
+
+  const headerRow = vals[0].map(function (c) { return String(c || '').trim(); });
+  const map = { title: -1, category: -1, description: -1, link: -1, show: -1 };
+  const headerHasUrl = headerRow.some(function (c) { return isHttpUrl_(c); }) ||
+    (rich[0] && rich[0].some(function (rt) { return rt && rt.getLinkUrl && isHttpUrl_(rt.getLinkUrl()); }));
+
+  if (!headerHasUrl) {
+    headerRow.forEach(function (h, i) {
+      const k = h.toLowerCase();
+      if (!k) return;
+      if (map.title < 0 && /title|name|resource|topic|heading/.test(k)) map.title = i;
+      else if (map.category < 0 && /category|cat|tag|subject|type|section/.test(k)) map.category = i;
+      else if (map.description < 0 && /desc|detail|note|summary|about/.test(k)) map.description = i;
+      else if (map.link < 0 && /link|url|href|file|pdf|drive|video/.test(k)) map.link = i;
+      else if (map.show < 0 && /show|visible|active|publish|status/.test(k)) map.show = i;
+    });
+  }
+
+  const hasHeaders = map.title >= 0 || map.category >= 0 || map.description >= 0 || map.link >= 0 || map.show >= 0;
+  const startIdx = hasHeaders ? 1 : 0;
+  const out = [];
+
+  for (let r = startIdx; r < vals.length; r++) {
+    const row = vals[r];
+    const rtRow = rich[r] || [];
+    const cellLink = function (i) {
+      const txt = String(row[i] || '').trim();
+      if (isHttpUrl_(txt)) return txt;
+      const rt = rtRow[i];
+      if (rt && rt.getLinkUrl) {
+        const u = rt.getLinkUrl();
+        if (isHttpUrl_(u)) return String(u).trim();
+      }
+      if (rt && rt.getRuns) {
+        const runs = rt.getRuns();
+        for (let j = 0; j < runs.length; j++) {
+          const ru = runs[j].getLinkUrl && runs[j].getLinkUrl();
+          if (isHttpUrl_(ru)) return String(ru).trim();
+        }
+      }
+      return '';
+    };
+
+    if (row.every(function (c) { return !String(c || '').trim(); }) &&
+        !row.some(function (_, i) { return !!cellLink(i); })) {
+      continue;
+    }
+
+    let title = '', category = '', description = '', link = '', show = '';
+    if (hasHeaders) {
+      if (map.show >= 0) show = String(row[map.show] || '').trim();
+      if (/^(no|false|hide|hidden|draft|0)$/i.test(show)) continue;
+      if (map.title >= 0) title = String(row[map.title] || '').trim();
+      if (map.category >= 0) category = String(row[map.category] || '').trim();
+      if (map.description >= 0) description = String(row[map.description] || '').trim();
+      if (map.link >= 0) link = cellLink(map.link) || String(row[map.link] || '').trim();
+      // Fallback: if link cell is empty, look for any hyperlink in the row (e.g. linked title cell)
+      if (!isHttpUrl_(link)) {
+        link = '';
+        for (let i = 0; i < row.length; i++) {
+          const found = cellLink(i);
+          if (found) { link = found; break; }
+        }
+      }
+      // Fallback: if no title column matched, take first non-empty non-URL text
+      if (!title) {
+        for (let i = 0; i < row.length; i++) {
+          const t = String(row[i] || '').trim();
+          if (t && i !== map.category && i !== map.show && !isHttpUrl_(t)) { title = t; break; }
+        }
+      }
+    } else {
+      // No recognizable headers: infer per row
+      const texts = [];
+      for (let i = 0; i < row.length; i++) {
+        const u = cellLink(i);
+        if (!link && u) link = u;
+        const t = String(row[i] || '').trim();
+        if (t && !isHttpUrl_(t)) texts.push(t);
+      }
+      title = texts[0] || '';
+      description = texts[1] || '';
+    }
+
+    if (!title && !link) continue;
+    out.push({
+      title: cleanText_(title || 'Study resource', 200),
+      category: cleanText_(category, 80),
+      description: cleanText_(description, 600),
+      link: isHttpUrl_(link) ? link : ''
+    });
+  }
+
+  const res = { ok: true, resources: out };
+  cache.put('resources_v1', JSON.stringify(res), 60);
+  return res;
+}
+
+// ---------------------------------------------------------------- POST (feedback + Cal ID webhooks)
 
 function doPost(e) {
-  if (!e || !e.parameter || e.parameter.key !== secret_()) return json_({ ok: false, error: 'unauthorized' });
   let body;
-  try { body = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
+  try {
+    body = JSON.parse((e && e.postData && e.postData.contents) || '');
+  } catch (err) {
+    return json_({ ok: false, error: 'bad json' });
+  }
+
+  // Route A: public feedback form submission from drleenasanju.in/feedback
+  if (body && body.type === 'feedback') {
+    return json_(handleFeedback_(body));
+  }
+
+  // Route B: Cal ID webhooks (protected by ?key=...)
+  if (!e || !e.parameter || e.parameter.key !== secret_()) return json_({ ok: false, error: 'unauthorized' });
   const lock = LockService.getScriptLock();
   lock.waitLock(25000);
   try { handleEvent_(body); } catch (err) { console.error(err); } finally { lock.releaseLock(); }
   return json_({ ok: true });
 }
 
+// ---------------------------------------------------------------- Feedback handler
+
+function handleFeedback_(body) {
+  // Honeypot: pretend success for bots without storing anything
+  if (String(body.website || '').trim() !== '') return { ok: true };
+
+  const rating = Number(body.rating);
+  const name = cleanText_(body.name, 120);
+  const email = cleanText_(body.email, 254).toLowerCase();
+  const session = cleanText_(body.session, 120);
+  const helped = cleanText_(body.helped, 2000);
+  const suggestions = cleanText_(body.suggestions, 2000);
+  const canFeature = body.canFeature === true || String(body.canFeature).toLowerCase() === 'yes' ? 'Yes' : 'No';
+
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { ok: false, error: 'Please choose a rating from 1 to 5.' };
+  if (!name) return { ok: false, error: 'Please enter your name.' };
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'Please enter a valid email address.' };
+  if (!helped) return { ok: false, error: 'Please share what helped you the most.' };
+
+  const cache = CacheService.getScriptCache();
+  const dayKey = 'fb_day:' + Utilities.formatDate(new Date(), TZ, 'yyyyMMdd');
+  const dayCount = Number(cache.get(dayKey) || 0);
+  if (dayCount >= 100) return { ok: false, error: 'Daily submission limit reached. Please try again tomorrow.' };
+
+  if (email) {
+    const emailKey = 'fb_em:' + email;
+    const emCount = Number(cache.get(emailKey) || 0);
+    if (emCount >= 5) return { ok: false, error: 'Too many submissions from this email recently. Please try later.' };
+    cache.put(emailKey, String(emCount + 1), 3600);
+  }
+  cache.put(dayKey, String(dayCount + 1), 21600);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    writeFeedback_({
+      submitted: new Date(),
+      name: name,
+      email: email,
+      session: session,
+      rating: rating,
+      helped: helped,
+      suggestions: suggestions,
+      canFeature: canFeature,
+      source: 'Website form'
+    });
+  } catch (err) {
+    console.error('feedback write error:', err);
+    return { ok: false, error: 'Could not save your feedback right now. Please try again.' };
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
+
+function writeFeedback_(entry) {
+  const sh = ensureFeedbackSheet_();
+  const headers = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+  const row = headers.map(function (h) {
+    const k = String(h || '').trim().toLowerCase();
+    if (/submitted|timestamp|date|time/.test(k)) return entry.submitted || new Date();
+    if (/\bname\b|student/.test(k)) return entry.name || '';
+    if (/email|mail/.test(k)) return entry.email || '';
+    if (/session|event|slot/.test(k)) return entry.session || '';
+    if (/rating|star|score/.test(k)) return entry.rating || '';
+    if (/helped|feedback|review|comment|response|note/.test(k)) return entry.helped || '';
+    if (/suggest|improve/.test(k)) return entry.suggestions || '';
+    if (/feature|testimonial|permission|publish|share|consent/.test(k)) return entry.canFeature || '';
+    if (/source|from|channel/.test(k)) return entry.source || '';
+    return '';
+  });
+  // If sheet had completely custom headers that matched none of our fields, append in standard order
+  const anyFilled = row.some(function (v) { return v !== ''; });
+  if (!anyFilled) {
+    sh.appendRow([entry.submitted || new Date(), entry.name || '', entry.email || '', entry.session || '',
+      entry.rating || '', entry.helped || '', entry.suggestions || '', entry.canFeature || '', entry.source || '']);
+  } else {
+    sh.appendRow(row);
+  }
+}
+
+// ---------------------------------------------------------------- Cal ID webhooks
+
+function extractCustomAnswers_(p) {
+  const skip = {
+    name: true, email: true, location: true, notes: true, guests: true,
+    rescheduleReason: true, attendeePhoneNumber: true, phone: true, smsReminderNumber: true
+  };
+  const lines = [];
+  const pushFrom = function (obj) {
+    if (!obj || typeof obj !== 'object') return;
+    Object.keys(obj).forEach(function (k) {
+      if (skip[k]) return;
+      const item = obj[k];
+      let label = k;
+      let val = item;
+      if (item && typeof item === 'object' && 'value' in item) {
+        if (item.label) label = String(item.label);
+        val = item.value;
+      }
+      if (val && typeof val === 'object') {
+        if (Array.isArray(val)) val = val.join(', ');
+        else if ('value' in val) val = val.value;
+        else val = JSON.stringify(val);
+      }
+      const txt = String(val == null ? '' : val).trim();
+      if (txt) lines.push(label + ': ' + txt);
+    });
+  };
+  pushFrom(p.userFieldsResponses);
+  pushFrom(p.responses);
+  return lines.join(' | ');
+}
+
 function handleEvent_(body) {
   const ev = String(body.triggerEvent || '').toUpperCase();
   const p = body.payload || {};
+  if (ev === 'PING') return;
+
+  // Routing form submissions → log into Feedback tab
+  if (ev === 'FORM_SUBMITTED') {
+    const fr = p.responses || p;
+    const val = function (x) { return (x && typeof x === 'object' && 'value' in x) ? x.value : x; };
+    const summary = extractCustomAnswers_(p);
+    writeFeedback_({
+      submitted: new Date(),
+      name: cleanText_(val(fr.name) || p.name || '', 120),
+      email: cleanText_(val(fr.email) || p.email || '', 254).toLowerCase(),
+      session: cleanText_(p.formName || p.title || 'Cal ID form', 120),
+      rating: val(fr.rating) || '',
+      helped: cleanText_(val(fr.feedback) || val(fr.notes) || summary, 2000),
+      suggestions: cleanText_(val(fr.suggestions) || '', 2000),
+      canFeature: '',
+      source: 'Cal ID form'
+    });
+    return;
+  }
+
   const uid = String(p.uid || '');
-  if (!uid || ev === 'PING') return;
+  if (!uid) return;
 
   const val = function (x) { return (x && typeof x === 'object' && 'value' in x) ? x.value : x; };
   const r = p.responses || {};
@@ -115,6 +469,7 @@ function handleEvent_(body) {
   const meet = (p.videoCallData && p.videoCallData.url) || (p.metadata && p.metadata.videoCallUrl) ||
     (/^https?:\/\//.test(p.location || '') ? p.location : '');
   const price = Number(p.price || 0);                                  // Cal ID sends paise (29900 = ₹299)
+  const customAnswers = extractCustomAnswers_(p);
 
   const f = {
     'Booking ID': uid,
@@ -135,6 +490,7 @@ function handleEvent_(body) {
 
   const sh = sheet_();
   const cur = readRow_(sh, uid) || {};
+  const noteParts = [];
 
   switch (ev) {
     case 'BOOKING_PAYMENT_INITIATED':
@@ -157,22 +513,26 @@ function handleEvent_(body) {
       const old = oldUid ? readRow_(sh, oldUid) : null;
       if (old) {
         if (!cur['Payment']) f['Payment'] = old['Payment'];
-        f['Notes'] = 'Rescheduled from an earlier slot';
+        noteParts.push('Rescheduled from an earlier slot');
         writeRow_(sh, { 'Booking ID': oldUid, 'Status': 'Rescheduled', 'Notes': 'Moved to booking ' + uid, 'Last Cal ID event': ev });
       }
       break;
     }
     case 'BOOKING_CANCELLED':
       f['Status'] = 'Cancelled';
-      if (p.cancellationReason) f['Notes'] = 'Cancel reason: ' + p.cancellationReason;
+      if (p.cancellationReason) noteParts.push('Cancel reason: ' + p.cancellationReason);
       break;
     case 'BOOKING_REJECTED':
       f['Status'] = 'Rejected';
       break;
     case 'BOOKING_NO_SHOW_UPDATED':
-      f['Notes'] = 'No-show updated';
+      noteParts.push('No-show updated');
       break;
   }
+
+  if (customAnswers) noteParts.push(customAnswers);
+  if (noteParts.length) f['Notes'] = noteParts.join(' | ');
+
   writeRow_(sh, f);
 }
 
