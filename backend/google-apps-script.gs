@@ -181,6 +181,14 @@ function doGet(e) {
       return json_({ ok: false, error: 'Could not load resources.' });
     }
   }
+  if (p.action === 'testimonials') {
+    try {
+      return json_(getTestimonials_(p.nocache === '1'));
+    } catch (err) {
+      console.error('testimonials error:', err);
+      return json_({ ok: false, error: 'Could not load testimonials.' });
+    }
+  }
   return ContentService.createTextOutput('Dr. Leena Sanju bookings, resources & feedback backend is running.');
 }
 
@@ -297,6 +305,58 @@ function getResources_(noCache) {
   return res;
 }
 
+function getTestimonials_(noCache) {
+  const cache = CacheService.getScriptCache();
+  if (!noCache) {
+    const cached = cache.get('testimonials_v1');
+    if (cached) return JSON.parse(cached);
+  }
+  const sh = sheetByGidOrName_(FEEDBACK_GID, FEEDBACK_NAME, false);
+  if (!sh || sh.getLastRow() < 2 || sh.getLastColumn() === 0) {
+    const empty = { ok: true, testimonials: [] };
+    cache.put('testimonials_v1', JSON.stringify(empty), 60);
+    return empty;
+  }
+  const vals = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getDisplayValues();
+  const headerRow = vals[0].map(function (c) { return String(c || '').trim().toLowerCase(); });
+  const map = { name: -1, content: -1, rating: -1, session: -1, feature: -1 };
+  headerRow.forEach(function (k, i) {
+    if (!k) return;
+    if (map.name < 0 && /\bname\b|student/.test(k)) map.name = i;
+    else if (map.content < 0 && /helped|feedback|review|comment|response|what helped/.test(k)) map.content = i;
+    else if (map.rating < 0 && /rating|star|score/.test(k)) map.rating = i;
+    else if (map.session < 0 && /session|event|slot/.test(k)) map.session = i;
+    else if (map.feature < 0 && /feature|testimonial|permission|publish|share|consent|show/.test(k)) map.feature = i;
+  });
+
+  const out = [];
+  for (let r = 1; r < vals.length; r++) {
+    const row = vals[r];
+    if (map.feature >= 0) {
+      const flag = String(row[map.feature] || '').trim();
+      if (/^(no|false|hide|hidden|0)$/i.test(flag)) continue;
+    }
+    const content = map.content >= 0 ? String(row[map.content] || '').trim() : '';
+    if (!content) continue;
+    const rawRating = map.rating >= 0 ? parseInt(row[map.rating], 10) : 0;
+    const rating = (rawRating >= 1 && rawRating <= 5) ? rawRating : 0;
+    const name = (map.name >= 0 ? String(row[map.name] || '').trim() : '') || 'NEET PG Aspirant';
+    const session = map.session >= 0 ? String(row[map.session] || '').trim() : '';
+    // Strictly public fields only — never expose Email, Suggestions, Phone, or Source
+    out.push({
+      name: cleanText_(name, 80),
+      content: cleanText_(content, 1000),
+      rating: rating,
+      session: cleanText_(session, 80)
+    });
+  }
+  out.reverse();
+  const capped = out.slice(0, 50);
+  const res = { ok: true, testimonials: capped };
+  cache.put('testimonials_v1', JSON.stringify(res), 60);
+  return res;
+}
+
 // ---------------------------------------------------------------- POST (feedback + Cal ID webhooks)
 
 function doPost(e) {
@@ -366,6 +426,7 @@ function handleFeedback_(body) {
       canFeature: canFeature,
       source: 'Website form'
     });
+    cache.remove('testimonials_v1');
   } catch (err) {
     console.error('feedback write error:', err);
     return { ok: false, error: 'Could not save your feedback right now. Please try again.' };
