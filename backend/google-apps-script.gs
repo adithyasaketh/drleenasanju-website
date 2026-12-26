@@ -20,6 +20,8 @@ const RESOURCES_GID = 46787066;
 const RESOURCES_NAME = 'Resources';
 const FEEDBACK_GID = 1702505915;
 const FEEDBACK_NAME = 'Feedback';
+const TESTIMONIALS_GID = 1152694935;
+const TESTIMONIALS_NAME = 'Testimonials';
 const TZ = 'Asia/Kolkata';
 
 const HEADERS = ['Booking ID', 'Status', 'Payment', 'Session', 'Session date (IST)', 'Time (IST)', 'Name', 'Email',
@@ -31,6 +33,9 @@ const letter = function (h) { return String.fromCharCode(65 + COL[h]); };
 const RESOURCE_HEADERS = ['Title', 'Category', 'Description', 'Link', 'Show'];
 const FEEDBACK_HEADERS = ['Submitted on', 'Name', 'Email', 'Session', 'Rating (1-5)', 'What helped most',
   'Suggestions', 'Can feature?', 'Source'];
+const SUPPORT_NAME = 'Support';
+const SUPPORT_HEADERS = ['Submitted on', 'Name', 'Email', 'Phone', 'Topic', 'Priority', 'Session', 'Concern', 'Status'];
+const TESTIMONIAL_HEADERS = ['Name', 'Feedback'];
 
 // ---------------------------------------------------------------- setup
 
@@ -41,6 +46,8 @@ function setup() {
   summary_();
   ensureResourcesSheet_();
   ensureFeedbackSheet_();
+  ensureTestimonialsSheet_();
+  ensureSupportSheet_();
   Logger.log('Setup done.\nYour webhook key is:  ' + secret_() +
     '\nCal ID Subscriber URL = <your Web app URL>?key=' + secret_());
 }
@@ -150,6 +157,28 @@ function ensureFeedbackSheet_() {
   return sh;
 }
 
+function ensureSupportSheet_() {
+  const sh = sheetByGidOrName_(null, SUPPORT_NAME, true);
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, SUPPORT_HEADERS.length).setValues([SUPPORT_HEADERS]).setFontWeight('bold').setBackground('#fde4ee');
+    sh.setFrozenRows(1);
+    sh.getRange(2, 1, Math.max(1, sh.getMaxRows() - 1), 1).setNumberFormat('d mmm yyyy, h:mm am/pm');
+    [160, 150, 210, 130, 100, 110, 170, 380, 100].forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
+  }
+  return sh;
+}
+
+function ensureTestimonialsSheet_() {
+  const sh = sheetByGidOrName_(TESTIMONIALS_GID, TESTIMONIALS_NAME, true);
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, TESTIMONIAL_HEADERS.length).setValues([TESTIMONIAL_HEADERS]).setFontWeight('bold').setBackground('#fde4ee');
+    sh.setFrozenRows(1);
+    sh.setColumnWidth(1, 180);
+    sh.setColumnWidth(2, 420);
+  }
+  return sh;
+}
+
 function secret_() {
   const props = PropertiesService.getScriptProperties();
   let s = props.getProperty('WEBHOOK_KEY');
@@ -169,7 +198,7 @@ function isHttpUrl_(s) {
   return /^https?:\/\/\S+$/i.test(String(s || '').trim());
 }
 
-// ---------------------------------------------------------------- GET (resources + health)
+// ---------------------------------------------------------------- GET (resources, testimonials + health)
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
@@ -189,7 +218,7 @@ function doGet(e) {
       return json_({ ok: false, error: 'Could not load testimonials.' });
     }
   }
-  return ContentService.createTextOutput('Dr. Leena Sanju bookings, resources & feedback backend is running.');
+  return ContentService.createTextOutput('Dr. Leena Sanju backend v2 (bookings, resources, feedback & testimonials) is running.');
 }
 
 function getResources_(noCache) {
@@ -311,8 +340,8 @@ function getTestimonials_(noCache) {
     const cached = cache.get('testimonials_v1');
     if (cached) return JSON.parse(cached);
   }
-  const sh = sheetByGidOrName_(FEEDBACK_GID, FEEDBACK_NAME, false);
-  if (!sh || sh.getLastRow() < 2 || sh.getLastColumn() === 0) {
+  const sh = sheetByGidOrName_(TESTIMONIALS_GID, TESTIMONIALS_NAME, false);
+  if (!sh || sh.getLastRow() === 0 || sh.getLastColumn() === 0) {
     const empty = { ok: true, testimonials: [] };
     cache.put('testimonials_v1', JSON.stringify(empty), 60);
     return empty;
@@ -323,25 +352,31 @@ function getTestimonials_(noCache) {
   headerRow.forEach(function (k, i) {
     if (!k) return;
     if (map.name < 0 && /\bname\b|student/.test(k)) map.name = i;
-    else if (map.content < 0 && /helped|feedback|review|comment|response|what helped/.test(k)) map.content = i;
+    else if (map.content < 0 && /feedback|helped|review|comment|testimonial|quote|message/.test(k)) map.content = i;
     else if (map.rating < 0 && /rating|star|score/.test(k)) map.rating = i;
     else if (map.session < 0 && /session|event|slot/.test(k)) map.session = i;
-    else if (map.feature < 0 && /feature|testimonial|permission|publish|share|consent|show/.test(k)) map.feature = i;
+    else if (map.feature < 0 && /feature|permission|publish|share|consent|show/.test(k)) map.feature = i;
   });
 
+  // If row 1 has recognizable headers, skip it; otherwise treat row 1 as data (col 0 = Name, col 1 = Feedback)
+  const hasHeaders = map.name >= 0 || map.content >= 0;
+  const startIdx = hasHeaders ? 1 : 0;
+  const nameCol = hasHeaders ? map.name : 0;
+  const contentCol = hasHeaders ? map.content : 1;
+
   const out = [];
-  for (let r = 1; r < vals.length; r++) {
+  for (let r = startIdx; r < vals.length; r++) {
     const row = vals[r];
-    if (map.feature >= 0) {
+    if (hasHeaders && map.feature >= 0) {
       const flag = String(row[map.feature] || '').trim();
       if (/^(no|false|hide|hidden|0)$/i.test(flag)) continue;
     }
-    const content = map.content >= 0 ? String(row[map.content] || '').trim() : '';
+    const content = (contentCol >= 0 && contentCol < row.length) ? String(row[contentCol] || '').trim() : '';
     if (!content) continue;
-    const rawRating = map.rating >= 0 ? parseInt(row[map.rating], 10) : 0;
+    const rawRating = (hasHeaders && map.rating >= 0) ? parseInt(row[map.rating], 10) : 0;
     const rating = (rawRating >= 1 && rawRating <= 5) ? rawRating : 0;
-    const name = (map.name >= 0 ? String(row[map.name] || '').trim() : '') || 'NEET PG Aspirant';
-    const session = map.session >= 0 ? String(row[map.session] || '').trim() : '';
+    const name = ((nameCol >= 0 && nameCol < row.length) ? String(row[nameCol] || '').trim() : '') || 'NEET PG Aspirant';
+    const session = (hasHeaders && map.session >= 0) ? String(row[map.session] || '').trim() : '';
     // Strictly public fields only — never expose Email, Suggestions, Phone, or Source
     out.push({
       name: cleanText_(name, 80),
@@ -372,12 +407,61 @@ function doPost(e) {
     return json_(handleFeedback_(body));
   }
 
+  // Route A2: public contact & support form
+  if (body && body.type === 'support') {
+    return json_(handleSupport_(body));
+  }
+
   // Route B: Cal ID webhooks (protected by ?key=...)
   if (!e || !e.parameter || e.parameter.key !== secret_()) return json_({ ok: false, error: 'unauthorized' });
   const lock = LockService.getScriptLock();
   lock.waitLock(25000);
   try { handleEvent_(body); } catch (err) { console.error(err); } finally { lock.releaseLock(); }
   return json_({ ok: true });
+}
+
+// ---------------------------------------------------------------- Support handler
+
+function handleSupport_(body) {
+  // Honeypot: pretend success for bots
+  if (String(body.website || '').trim() !== '') return { ok: true };
+
+  const name = cleanText_(body.name, 120);
+  const email = cleanText_(body.email, 254).toLowerCase();
+  const phone = cleanText_(body.phone, 20);
+  const topic = cleanText_(body.topic, 40);
+  const priority = cleanText_(body.priority, 60);
+  const session = cleanText_(body.session, 80);
+  const message = cleanText_(body.message, 2000);
+
+  if (!name) return { ok: false, error: 'Please enter your name.' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'Please enter a valid email address.' };
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 13) return { ok: false, error: 'Please enter a valid phone number.' };
+  if (message.length < 10) return { ok: false, error: 'Please describe your concern (at least 10 characters).' };
+
+  const cache = CacheService.getScriptCache();
+  const dayKey = 'sp_day:' + Utilities.formatDate(new Date(), TZ, 'yyyyMMdd');
+  const dayCount = Number(cache.get(dayKey) || 0);
+  if (dayCount >= 100) return { ok: false, error: 'Daily limit reached. Please try again tomorrow.' };
+  const emailKey = 'sp_em:' + email;
+  const emCount = Number(cache.get(emailKey) || 0);
+  if (emCount >= 5) return { ok: false, error: 'Too many messages from this email recently. Please try later.' };
+  cache.put(emailKey, String(emCount + 1), 3600);
+  cache.put(dayKey, String(dayCount + 1), 21600);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const sh = ensureSupportSheet_();
+    sh.appendRow([new Date(), name, email, "'" + phone, topic, priority, session, message, 'New']);
+  } catch (err) {
+    console.error('support write error:', err);
+    return { ok: false, error: 'Could not send your message right now. Please try again.' };
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
 }
 
 // ---------------------------------------------------------------- Feedback handler

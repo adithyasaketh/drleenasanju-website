@@ -12,6 +12,7 @@ Do this once. Everything runs through the same Google Sheet (`Leena Mentorship B
      - **Bookings** and **Summary** tabs (bookings log + totals)
      - **Resources** tab (`gid=46787066`) — default columns added only if empty
      - **Feedback** tab (`gid=1702505915`) — default columns added only if empty
+     - **Testimonials** tab (`gid=1152694935`) — default `Name` / `Feedback` columns added only if empty
    - Open **Execution log** if you need to copy your **webhook key** again.
 4. Click **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**.
    - Keep **Execute as:** `Me`
@@ -19,12 +20,12 @@ Do this once. Everything runs through the same Google Sheet (`Leena Mentorship B
    - Your `/exec` Web app URL (`...HvBN2LN/exec`) stays the same!
 
 > **Verify:** Open your `/exec` URL (without `?key=`) in a browser. It should say:
-> `Dr. Leena Sanju bookings, resources & feedback backend is running.`
-> And `?action=testimonials` returns your featured reviews as JSON.
+> `Dr. Leena Sanju backend v2 (bookings, resources, feedback & testimonials) is running.`
+> And `?action=testimonials` returns your rows from tab `gid=1152694935` as JSON.
 
 ## 2. Manage Study Resources (`/resources`)
 
-Resources now have their own shareable page: **`https://drleenasanju.in/resources`**.
+Resources have their own shareable page: **`https://drleenasanju.in/resources`**.
 
 Edit the **Resources** tab (`gid=46787066`) in your Google Sheet. Recommended columns:
 
@@ -40,16 +41,15 @@ Edit the **Resources** tab (`gid=46787066`) in your Google Sheet. Recommended co
 
 ## 3. Student Testimonials on the Home Page
 
-Testimonials on **`https://drleenasanju.in/#reviews`** pull automatically from the **Feedback** tab (`gid=1702505915`) using:
-- **Name**
-- **What helped most** (shown as the quote)
-- **Rating (1–5)** and **Session**
+Testimonials on **`https://drleenasanju.in/#reviews`** pull automatically from your dedicated **Testimonials** tab (`gid=1152694935`):
 
-**Moderation & privacy:**
-- Only rows where **Can feature?** is `Yes` (or blank) appear on the website.
-- To hide any row from the website, set **Can feature?** to `No`.
-- **Email** and **Suggestions** are **never** exposed publicly.
-- New submissions from `https://drleenasanju.in/feedback` clear the cache immediately so approved reviews appear right away.
+| Name | Feedback |
+| --- | --- |
+| Dr. Priya Sharma | Clear revision plan and realistic timetable! |
+
+- Works with just **`Name`** and **`Feedback`** columns (even without a header row — column A = Name, column B = Feedback).
+- Optional extra columns (`Rating`, `Session`, `Show`) are supported automatically if you ever add them.
+- Updates appear on the website within about 1 minute.
 
 ## 4. Feedback Form Workflow in Cal ID
 
@@ -64,12 +64,20 @@ Testimonials on **`https://drleenasanju.in/#reviews`** pull automatically from t
    ```
 7. Click **Save**.
 
+Submissions from `/feedback` are saved privately into the **Feedback** tab (`gid=1702505915`).
+
+### Contact & Support form
+The form on the home page (`/#contact`) saves into a **Support** tab (created automatically when you run `setup`). Columns: Submitted on, Name, Email, Phone, Topic, Priority, Session, Concern, Status. Review it regularly and follow up within a few days. Update the `Status` column as you go.
+
+> After pasting the new code, run **setup** once, then **Deploy → Manage deployments → Edit → New version → Deploy**.
+
 ## 5. Cal ID Settings (Refund Policy, Redirect & Webhook)
 
-### Refund policy (important)
-The website and booking-confirmed popup clearly state that **booking amounts are non-refundable if cancelled (reschedule only)**. Match that inside Cal ID:
+### Refund policy (matches `/policy`)
+The website, booking-confirmed popup, and `/policy` page clearly state that **booking amounts are non-refundable if cancelled (reschedule only)**. Match that inside Cal ID:
 - Open **each** event → **Apps → Razorpay** → set **Refund Policy** to **Never**.
 - Keep **Disable cancelling and rescheduling** turned **OFF** under **Advanced** so students can reschedule from their confirmation email.
+- Set the **Minimum booking notice** for rescheduling to **12 hours** if your plan offers it (the policy says 12 hours).
 
 ### Redirect after booking
 For **each** event (**Event → Advanced → Redirect on booking**):
@@ -82,9 +90,3 @@ In Cal ID (**Settings → Developer → Webhooks → New**):
 - **Triggers:** Booking Created, Booking Paid, Booking Payment Initiated, Booking Rescheduled, Booking Cancelled.
 - **Secret:** leave empty.
 - Note: Cal ID's "Ping test" showing status `302` is normal for Google Apps Script.
-
-## Quick check
-
-1. Open `https://drleenasanju.in/resources` — verify your live resource cards load.
-2. Open `https://drleenasanju.in/#reviews` — verify approved feedback rows appear as testimonial tiles (after redeploying Apps Script **New version**).
-3. Test `https://drleenasanju.in/?booking=confirmed&attendeeName=Test` — verify the popup shows the non-refundable / reschedule-only notice.

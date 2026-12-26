@@ -116,7 +116,9 @@
   .session .dur svg{width:16px;height:16px;color:var(--rose)}
   .session h3{font-size:1.4rem;margin:12px 0 4px;padding-right:110px}
   .session .desc{color:var(--ink-soft);font-size:.96rem}
-  .session ul{list-style:none;margin:20px 0 26px;display:grid;gap:10px}
+  .booked-tag{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:12px;padding:4px 11px;border-radius:999px;background:#fff1f6;border:1px solid var(--blush-3);color:var(--rose-deep);font-size:.8rem;font-weight:700}
+  .booked-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 3px rgba(194,48,108,.18);flex:none}
+  .session ul{list-style:none;margin:18px 0 26px;display:grid;gap:10px}
   .session li{display:flex;gap:10px;font-size:.95rem}
   .session li svg{flex:none;width:20px;height:20px;color:var(--rose);margin-top:2px}
   .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:20px;border-top:1px dashed var(--line)}
@@ -202,13 +204,27 @@
   .rev-more{margin-top:26px;text-align:center}
 
   /* ---------- contact / support ---------- */
-  .btn.wa{background:#1c9c53;color:#fff;box-shadow:0 10px 24px -10px rgba(21,128,66,.7)}
-  .btn.wa:hover{background:#158042;box-shadow:0 14px 28px -10px rgba(21,128,66,.75)}
-  .support-card{background:var(--card);border:1.5px solid var(--blush-2);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:38px 36px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+  .support-card{background:var(--card);border:1.5px solid var(--blush-2);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:38px 36px;display:grid;grid-template-columns:.8fr 1.4fr;gap:34px;align-items:start}
   .support-card h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-top:8px}
-  .support-card p{color:var(--ink-soft);margin-top:10px;max-width:520px}
-  .support-action{text-align:center}
-  .support-num{display:block;font-size:.82rem;font-weight:600;color:var(--ink-soft);margin-top:8px}
+  .support-card .sup-intro p{color:var(--ink-soft);margin-top:10px;max-width:420px}
+  .sup-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .sup-form .full{grid-column:1/-1}
+  .sup-form label{display:block;font-size:.84rem;font-weight:700;margin-bottom:5px}
+  .sup-form label i{color:var(--rose);font-style:normal}
+  .sup-form input,.sup-form select,.sup-form textarea{width:100%;font:inherit;font-size:.95rem;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  .sup-form textarea{min-height:110px;resize:vertical}
+  .sup-form input:focus,.sup-form select:focus,.sup-form textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(243,198,215,.45)}
+  .sup-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .sup-msg{min-height:1.2em;font-size:.9rem;color:#b3261e;font-weight:600}
+  .sup-note{font-size:.82rem;color:var(--ink-soft)}
+  .sup-done{grid-column:1/-1;text-align:center;padding:26px 10px}
+  .sup-done h3{font-size:1.4rem;color:var(--rose-deep)}
+  .sup-done p{color:var(--ink-soft);margin-top:8px}
+  .offer-bar{display:flex;justify-content:center;margin:0 auto 22px}
+  .offer-bar>span{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:var(--rose);color:#fff;font-weight:700;font-size:.86rem;box-shadow:0 8px 20px -10px rgba(194,48,108,.8)}
+  .offer-bar .dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.offer-bar .dot{animation:none}}
 
   footer{border-top:1px solid var(--line);padding:28px 0 108px;font-size:.88rem;color:var(--ink-soft)}
   footer .container{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -217,11 +233,6 @@
   .footer-links a:hover{color:var(--rose)}
   .footer-links svg{width:15px;height:15px}
 
-  /* ---------- floating WhatsApp button ---------- */
-  .wa-fab{position:fixed;right:22px;bottom:22px;z-index:35;display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;background:#1c9c53;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;box-shadow:0 12px 26px -10px rgba(21,128,66,.75);transition:bottom .3s,transform .18s,background .18s,box-shadow .18s}
-  .wa-fab:hover{background:#158042;transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(21,128,66,.8)}
-  .wa-fab:focus-visible{outline:3px solid var(--blush-3);outline-offset:3px}
-  .wa-fab svg{width:20px;height:20px;flex:none}
 
   /* ---------- booking-confirmed popup ---------- */
   dialog.modal{border:0;padding:0;margin:auto;border-radius:24px;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);background:#fff;color:var(--ink);box-shadow:0 30px 80px -20px rgba(36,24,58,.5);overflow:auto}
@@ -281,12 +292,8 @@
     .journey-card{padding:24px;gap:14px}
     .jarrow{width:42px;height:42px}
     .jstep strong{font-size:1.45rem}
-    .support-card{grid-template-columns:1fr;padding:28px 22px;gap:20px;text-align:center}
-    .support-card p{margin-inline:auto}
-    .support-action .btn{width:100%}
-    .wa-fab{right:16px;bottom:18px;padding:11px 16px;font-size:.88rem}
-    .wa-fab .wa-full{display:none}
-    body.sticky-on .wa-fab{bottom:78px}
+    .support-card{grid-template-columns:1fr;padding:26px 18px;gap:18px}
+    .sup-form{grid-template-columns:1fr}
     .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--blush) 72%,rgba(253,241,245,0));transform:translateY(110%);transition:transform .3s}
     .sticky-cta.show{transform:none}
     .sticky-cta .btn{width:100%}
@@ -316,7 +323,6 @@
     <symbol id="i-yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-tg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 5-3 14-5.5-4-3 3 .5-4.5L17 7l-10 5.5L3 11l18-6Z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.7.9-4.9 4.7 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6-4.9-4.7 6.7-.9L12 2.5Z"/></symbol>
-    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9.2 8.7c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.1.1-.1.3 0 .5.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.2.1.4.3.4.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.7.5-1.1-.2-2.6-.9-3.9-2.2s-2-2.8-2.2-3.9c-.1-.7.1-1.3.5-1.7Z"/></symbol>
   </defs>
 </svg>
 
@@ -330,7 +336,7 @@
       <a href="#story">My story</a>
       <a href="#sessions">Sessions</a>
       <a href="/resources">Resources</a>
-      <a href="#reviews" id="navReviews" hidden>Reviews</a>
+      <a href="#reviews" id="navReviews">Reviews</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Support</a>
       <a class="btn sm" href="#sessions" id="navBook">Book a session</a>
@@ -389,12 +395,14 @@
         <h2>Choose your 1-on-1 session</h2>
         <p>Launch pricing for the first batch of students. Pick a session, choose a slot that suits you, and pay securely.</p>
       </div>
+      <div class="offer-bar"><span><span class="dot" aria-hidden="true"></span>Launch offer ending soon</span></div>
       <div class="sessions-grid">
         <article class="session featured reveal">
           <span class="ribbon">Launch offer</span>
           <span class="dur"><svg aria-hidden="true"><use href="#i-clock"/></svg> 45 min · Google Meet</span>
           <h3>Strategy &amp; Mentorship Session</h3>
           <p class="desc">A complete look at your preparation, and a clear plan for what to do next.</p>
+          <span class="booked-tag"><span class="dot" aria-hidden="true"></span>50+ sessions booked</span>
           <ul>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify your mistakes and the areas that need work</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Build an effective, realistic revision strategy</li>
@@ -409,6 +417,7 @@
           <span class="dur"><svg aria-hidden="true"><use href="#i-clock"/></svg> 30 min · Google Meet</span>
           <h3>Grand Test Analysis Session</h3>
           <p class="desc">Turn your latest GT into a list of exactly what to fix.</p>
+          <span class="booked-tag"><span class="dot" aria-hidden="true"></span>30+ sessions booked</span>
           <ul>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Analyse your GT and spot your weak areas</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Find the mistakes you keep repeating</li>
@@ -424,16 +433,38 @@
   </section>
 
   <!-- TESTIMONIALS -->
-  <section id="reviews" aria-labelledby="rev-title" hidden>
+  <section id="reviews" aria-labelledby="rev-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Student feedback</span>
         <h2 id="rev-title">What aspirants say</h2>
         <p>Honest feedback from NEET PG aspirants after their 1-on-1 sessions.</p>
       </div>
-      <div class="rev-grid" id="revGrid"></div>
-      <div class="rev-more" id="revMoreWrap" hidden>
-        <button class="btn ghost sm" type="button" id="revMore"></button>
+      <div class="rev-grid" id="revGrid">
+        <article class="rev-card reveal">
+          <blockquote class="rev-text">Mam guided us on how to plan our preparation for PG or INICET: which question modules to solve, how to approach Grand Tests, and how to prepare for each subject individually. She also explained how to prepare for both university examinations and NEET PG simultaneously. Mam was very patient throughout the session and explained everything with great clarity. She encouraged us to ask questions whenever we had doubts and patiently clarified all of them. It was a very informative and helpful session.</blockquote>
+          <div class="rev-author"><span class="rev-avatar" aria-hidden="true">K</span><strong>K. Sai Shanthan</strong></div>
+        </article>
+        <article class="rev-card reveal">
+          <blockquote class="rev-text">The mentor was really kind and willing to address all questions in detail. It honestly felt like talking to a friendly senior who actually cares about your future. She explained effective and realistic study methods and strategy, along with giving encouragement and motivation.</blockquote>
+          <div class="rev-author"><span class="rev-avatar" aria-hidden="true">R</span><strong>Ramya</strong></div>
+        </article>
+        <article class="rev-card reveal">
+          <blockquote class="rev-text">I joined the session with a blank mind, and now I'm full of ideas on how to improve myself. Thank you so much!</blockquote>
+          <div class="rev-author"><span class="rev-avatar" aria-hidden="true">S</span><strong>Dr Sujana</strong></div>
+        </article>
+        <article class="rev-card reveal">
+          <blockquote class="rev-text">All my doubts were cleared!! Akka is super sweet!!</blockquote>
+          <div class="rev-author"><span class="rev-avatar" aria-hidden="true">S</span><strong>Saniya</strong></div>
+        </article>
+        <article class="rev-card reveal">
+          <blockquote class="rev-text">The GT review book gave me so much clarity. Great session!</blockquote>
+          <div class="rev-author"><span class="rev-avatar" aria-hidden="true">S</span><strong>Sakinah Fatimah</strong></div>
+        </article>
+        <article class="rev-card reveal">
+          <blockquote class="rev-text">I was confused about planning spaced revisions, and Mam explained it and cleared all my doubts regarding preparation.</blockquote>
+          <div class="rev-author"><span class="rev-avatar" aria-hidden="true">S</span><strong>Sahithya</strong></div>
+        </article>
       </div>
     </div>
   </section>
@@ -504,7 +535,7 @@
         <details class="reveal"><summary>How do I pay?</summary><p>Payment is handled securely by Razorpay. You can pay with UPI, debit or credit card, or netbanking while booking your slot.</p></details>
         <details class="reveal"><summary>When is my slot confirmed?</summary><p>Your slot is confirmed as soon as your payment is complete. You'll receive a confirmation email with the Google Meet link.</p></details>
         <details class="reveal"><summary>Where does the session happen?</summary><p>All sessions are live, 1-on-1 video calls on Google Meet. Just open the link from your confirmation email at the booked time.</p></details>
-        <details class="reveal"><summary>Can I cancel or reschedule my session?</summary><p>Booking amounts are non-refundable if cancelled. However, if your plans change, you can reschedule your session using the reschedule link in your confirmation email.</p></details>
+        <details class="reveal"><summary>Can I cancel or reschedule my session?</summary><p>Booking amounts are non-refundable if cancelled. However, if your plans change, you can reschedule once, at least 12 hours before the session starts, using the reschedule link in your confirmation email.</p></details>
         <details class="reveal"><summary>What should I keep ready for the session?</summary><p>Your recent GT or mock scores, your current study schedule and the resources you use. Bring a list of the questions you want answered so we can make the most of our time.</p></details>
       </div>
     </div>
@@ -514,16 +545,30 @@
   <section id="contact" aria-labelledby="contact-title">
     <div class="container">
       <div class="support-card reveal">
-        <div>
+        <div class="sup-intro">
           <span class="eyebrow">Contact &amp; support</span>
           <h2 id="contact-title">Still have a question?</h2>
-          <p>Have a doubt about booking, payment, or choosing the right session? Chat with us on WhatsApp and we'll help you out.</p>
+          <p>Doubt about booking, payment or choosing the right session? Send us a message. Our team will follow up with you within the next few days.</p>
         </div>
-        <div class="support-action">
-          <a class="btn wa" href="https://wa.me/919010678761?text=Hi%20Dr.%20Leena%27s%20team%2C%20I%20have%20a%20question%20about%20NEET%20PG%20mentorship." target="_blank" rel="noopener" id="supportWa">
-            <svg aria-hidden="true"><use href="#i-wa"/></svg>Chat with us on WhatsApp
-          </a>
-          <span class="support-num">WhatsApp · +91 90106 78761</span>
+        <form class="sup-form" id="supForm" novalidate>
+          <div><label for="spName">Name <i>*</i></label><input id="spName" name="name" autocomplete="name" maxlength="120" required></div>
+          <div><label for="spEmail">Email <i>*</i></label><input id="spEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div><label for="spPhone">Phone number <i>*</i></label><input id="spPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="10-digit mobile number" required></div>
+          <div><label for="spTopic">Topic</label>
+            <select id="spTopic" name="topic"><option>Booking</option><option>Payment</option><option>Reschedule</option><option>Resources</option><option>Feedback</option><option>Other</option></select></div>
+          <div><label for="spPriority">Priority</label>
+            <select id="spPriority" name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent (session within 24 hours)</option></select></div>
+          <div><label for="spBooking">Session booked (if any)</label>
+            <select id="spBooking" name="session"><option value="">Not booked yet</option><option>Strategy &amp; Mentorship</option><option>Grand Test Analysis</option></select></div>
+          <div class="full"><label for="spMsg">Your concern <i>*</i></label><textarea id="spMsg" name="message" maxlength="2000" required></textarea></div>
+          <input class="hp" type="text" name="website" id="spWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="full sup-msg" id="spErr" role="alert"></div>
+          <div class="full"><button class="btn" type="submit" id="spBtn">Send message</button></div>
+          <p class="full sup-note">We reply by email or phone within a few days. For session timing changes, please use the reschedule link in your confirmation email.</p>
+        </form>
+        <div class="sup-done" id="spDone" hidden>
+          <h3>Thank you! Your message is with us.</h3>
+          <p>Our team will follow up with you within the next few days.</p>
         </div>
       </div>
     </div>
@@ -547,17 +592,13 @@
     <div class="footer-links" aria-label="Footer links">
       <a href="/resources">Resources</a>
       <a href="#contact">Support</a>
+      <a href="/policy">Terms &amp; Privacy</a>
       <a data-app="instagram" href="https://www.instagram.com/leenasanju_gurrampati/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
       <a data-app="youtube" href="https://www.youtube.com/@leenasanjug" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a>
       <a data-app="telegram" href="https://t.me/neetpgwithleenasanju" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>NEET PG with Leena Sanju</a>
     </div>
   </div>
 </footer>
-
-<a class="wa-fab" id="waFab" href="https://wa.me/919010678761?text=Hi%20Dr.%20Leena%27s%20team%2C%20I%20have%20a%20question%20about%20NEET%20PG%20mentorship." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-  <svg aria-hidden="true"><use href="#i-wa"/></svg>
-  <span>Chat<span class="wa-full"> with us</span></span>
-</a>
 
 <div class="sticky-cta" id="stickyCta"><a class="btn" href="#sessions" id="stickyBook">Book a session · from ₹199</a></div>
 
@@ -668,75 +709,32 @@
   }), {rootMargin:'0px 0px -8% 0px'}) : null;
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
-  // ================= live testimonials from Google Sheet =================
+  // ================= contact & support form =================
   (function () {
-    const sec = document.getElementById('reviews');
-    const navLink = document.getElementById('navReviews');
-    const grid = document.getElementById('revGrid');
-    const moreWrap = document.getElementById('revMoreWrap');
-    const moreBtn = document.getElementById('revMore');
-    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const shortSession = s => {
-      const t = String(s || '').trim();
-      if (!t) return '';
-      if (/grand|\bgt\b/i.test(t)) return 'Grand Test Analysis';
-      if (/strategy|mentor/i.test(t)) return 'Strategy & Mentorship';
-      return t.slice(0, 32);
-    };
-    const initial = name => {
-      const clean = String(name || 'A').replace(/^dr\.?\s*/i, '').trim();
-      return (clean[0] || 'A').toUpperCase();
-    };
-    const starsHtml = n => {
-      const count = Math.max(0, Math.min(5, parseInt(n, 10) || 0));
-      if (!count) return '';
-      return `<span class="rev-stars" aria-label="${count} out of 5 stars">${'<svg aria-hidden="true"><use href="#i-star"/></svg>'.repeat(count)}</span>`;
-    };
-    const cardHtml = item => {
-      const name = String(item.name || '').trim() || 'NEET PG Aspirant';
-      const sess = shortSession(item.session);
-      const stars = starsHtml(item.rating);
-      return `<article class="rev-card">
-        ${(stars || sess) ? `<div class="rev-top">${stars}${sess ? `<span class="rev-sess">${esc(sess)}</span>` : ''}</div>` : ''}
-        <blockquote class="rev-text">${esc(item.content)}</blockquote>
-        <div class="rev-author">
-          <span class="rev-avatar" aria-hidden="true">${esc(initial(name))}</span>
-          <strong>${esc(name)}</strong>
-        </div>
-      </article>`;
-    };
-
-    if (!BACKEND_URL) return;
-
-    const ac = 'AbortController' in window ? new AbortController() : null;
-    const timer = ac ? setTimeout(() => ac.abort(), 8000) : null;
-
-    fetch(BACKEND_URL + '?action=testimonials', ac ? { signal: ac.signal } : {})
-      .then(r => r.text())
-      .then(txt => {
-        if (timer) clearTimeout(timer);
-        let data = null;
-        try { data = JSON.parse(txt); } catch {}
-        if (!data || !data.ok || !Array.isArray(data.testimonials)) return;
-        const list = data.testimonials.filter(x => x && String(x.content || '').trim());
-        if (!list.length) return;
-
-        const INITIAL = 6;
-        grid.innerHTML = list.slice(0, INITIAL).map(cardHtml).join('');
-        if (list.length > INITIAL) {
-          moreBtn.textContent = `Show all ${list.length} reviews`;
-          moreWrap.hidden = false;
-          moreBtn.addEventListener('click', () => {
-            grid.innerHTML = list.map(cardHtml).join('');
-            moreWrap.hidden = true;
-          }, { once: true });
-        }
-        sec.hidden = false;
-        navLink.hidden = false;
-      })
-      .catch(() => {
-        if (timer) clearTimeout(timer);
-      });
+    const f = document.getElementById('supForm');
+    if (!f) return;
+    const err = document.getElementById('spErr'), btn = document.getElementById('spBtn');
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); err.textContent = '';
+      const v = n => f.elements[n].value.trim();
+      const phoneDigits = v('phone').replace(/[^\d]/g, '');
+      if (!v('name')) { err.textContent = 'Please enter your name.'; f.elements.name.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) { err.textContent = 'Please enter a valid email address.'; f.elements.email.focus(); return; }
+      if (phoneDigits.length < 10 || phoneDigits.length > 13) { err.textContent = 'Please enter a valid phone number.'; f.elements.phone.focus(); return; }
+      if (v('message').length < 10) { err.textContent = 'Please describe your concern (at least 10 characters).'; f.elements.message.focus(); return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(BACKEND_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'support', name: v('name'), email: v('email'), phone: v('phone'), topic: v('topic'),
+            priority: v('priority'), session: v('session'), message: v('message'), website: v('website') }) });
+        let data = null; try { data = await res.json(); } catch {}
+        if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || 'Could not send your message right now. Please try again in a minute.');
+        f.hidden = true; document.getElementById('spDone').hidden = false;
+      } catch (x) {
+        err.textContent = x && x.message ? x.message : 'Something went wrong. Please try again.';
+        btn.disabled = false; btn.textContent = 'Send message';
+      }
+    });
   })();
 
   // ================= booking confirmed popup =================
