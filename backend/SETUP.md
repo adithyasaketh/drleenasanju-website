@@ -90,3 +90,15 @@ In Cal ID (**Settings → Developer → Webhooks → New**):
 - **Triggers:** Booking Created, Booking Paid, Booking Payment Initiated, Booking Rescheduled, Booking Cancelled.
 - **Secret:** leave empty.
 - Note: Cal ID's "Ping test" showing status `302` is normal for Google Apps Script.
+
+
+## 6. Monitoring & alerts (new)
+After pasting the new code: run **`setup`**, then run **`installTriggers`** once (approve the email permission), then deploy a **New version**.
+
+What you get:
+- **Logs tab:** every webhook/form error is written here (kept to the latest ~3000 rows).
+- **Instant emails** (to the account that owns the script, or set a Script Property `ALERT_EMAIL`):
+  - webhook rejected (wrong/missing key), webhook processing failed, or a feedback/support message could not be saved;
+  - every new **feedback** and **support** message.
+- **Daily health check (~9 AM IST):** emails you if the Bookings header changed, duplicate booking IDs appear, there were errors, or **no Cal ID webhook arrived for 4+ days** (this is how a paused webhook shows up). It also sends a short daily summary when there was activity.
+- **Uptime monitor (free):** create an UptimeRobot "Keyword" monitor on `<your /exec URL>?action=health`, keyword `"ok":true`, every 5 minutes. It alerts you if the backend itself is down.

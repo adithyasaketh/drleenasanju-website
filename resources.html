@@ -78,6 +78,13 @@
   .res-tab{border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);padding:8px 16px;border-radius:999px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .15s}
   .res-tab:hover{border-color:var(--rose);color:var(--rose)}
   .res-tab.active{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 8px 18px -10px rgba(194,48,108,.65)}
+  .tracker-promo{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#7c2d4e,#b04a72);color:#fff;border-radius:var(--r-lg);padding:22px 26px;margin-bottom:26px;box-shadow:var(--shadow)}
+  .tracker-promo h2{font-size:1.25rem;color:#fff;margin:4px 0 4px}
+  .tracker-promo p{color:#ffe3ee;font-size:.95rem;max-width:520px}
+  .tracker-promo .tag{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffd9e7}
+  .tracker-promo a{background:#fff;color:#7c2d4e;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:999px;white-space:nowrap}
+  .tracker-promo a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media (max-width:640px){.tracker-promo{padding:18px}.tracker-promo a{width:100%;text-align:center}}
   .res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
   .res-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
   .res-card:hover{transform:translateY(-3px);border-color:var(--blush-3);box-shadow:0 1px 2px rgba(36,24,58,.04),0 18px 34px -18px rgba(158,31,85,.35)}
@@ -166,6 +173,14 @@
 
   <section class="res-section" aria-label="Resources list">
     <div class="container">
+      <div class="tracker-promo">
+        <div>
+          <span class="tag">New · Free tool</span>
+          <h2>NEET PG 2027 Revision Tracker</h2>
+          <p>Track your subjects across 4 revisions, Jan–Aug 2027. Your ticks save automatically on your own phone.</p>
+        </div>
+        <a href="/resources/tracker">Open the tracker →</a>
+      </div>
       <div class="res-filters" id="resFilters" role="tablist" aria-label="Filter resources by category" hidden></div>
       <div class="res-grid" id="resGrid" aria-live="polite">
         <div class="res-skel" aria-hidden="true"></div>

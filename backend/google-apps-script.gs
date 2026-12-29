@@ -35,6 +35,8 @@ const FEEDBACK_HEADERS = ['Submitted on', 'Name', 'Email', 'Session', 'Rating (1
   'Suggestions', 'Can feature?', 'Source'];
 const SUPPORT_NAME = 'Support';
 const SUPPORT_HEADERS = ['Submitted on', 'Name', 'Email', 'Phone', 'Topic', 'Priority', 'Session', 'Concern', 'Status'];
+const LOGS_NAME = 'Logs';
+const LOG_HEADERS = ['Time', 'Level', 'Source', 'Message'];
 const TESTIMONIAL_HEADERS = ['Name', 'Feedback'];
 
 // ---------------------------------------------------------------- setup
@@ -48,6 +50,7 @@ function setup() {
   ensureFeedbackSheet_();
   ensureTestimonialsSheet_();
   ensureSupportSheet_();
+  ensureLogsSheet_();
   Logger.log('Setup done.\nYour webhook key is:  ' + secret_() +
     '\nCal ID Subscriber URL = <your Web app URL>?key=' + secret_());
 }
@@ -208,6 +211,13 @@ function doGet(e) {
     } catch (err) {
       console.error('resources error:', err);
       return json_({ ok: false, error: 'Could not load resources.' });
+    }
+  }
+  if (p.action === 'health') {
+    try {
+      return json_(getHealth_());
+    } catch (err) {
+      return json_({ ok: false, error: String(err && err.message ? err.message : err) });
     }
   }
   if (p.action === 'testimonials') {
@@ -395,6 +405,16 @@ function getTestimonials_(noCache) {
 // ---------------------------------------------------------------- POST (feedback + Cal ID webhooks)
 
 function doPost(e) {
+  try {
+    return doPost_(e);
+  } catch (err) {
+    logEvent_('ERROR', 'doPost', err && err.stack ? err.stack : err);
+    alert_('Server error while handling a request', String(err && err.stack ? err.stack : err));
+    return json_({ ok: false, error: 'Server error. Please try again.' });
+  }
+}
+
+function doPost_(e) {
   let body;
   try {
     body = JSON.parse((e && e.postData && e.postData.contents) || '');
@@ -404,19 +424,43 @@ function doPost(e) {
 
   // Route A: public feedback form submission from drleenasanju.in/feedback
   if (body && body.type === 'feedback') {
-    return json_(handleFeedback_(body));
+    const fr = handleFeedback_(body);
+    if (fr.ok && String(body.website || '').trim() === '') {
+      touch_('LAST_FEEDBACK');
+      notify_('New feedback from ' + cleanText_(body.name, 60) + ' (' + Number(body.rating) + '/5)',
+        cleanText_(body.helped, 1500) + '\n\nSession: ' + cleanText_(body.session, 120));
+    }
+    return json_(fr);
   }
 
   // Route A2: public contact & support form
   if (body && body.type === 'support') {
-    return json_(handleSupport_(body));
+    const sr = handleSupport_(body);
+    if (sr.ok && String(body.website || '').trim() === '') {
+      touch_('LAST_SUPPORT');
+      notify_('New support message (' + cleanText_(body.priority, 30) + '): ' + cleanText_(body.topic, 40),
+        'From: ' + cleanText_(body.name, 120) + '\nEmail: ' + cleanText_(body.email, 254) + '\nPhone: ' + cleanText_(body.phone, 20) +
+        '\n\n' + cleanText_(body.message, 1500) + '\n\nFull list is in the Support tab.');
+    }
+    return json_(sr);
   }
 
   // Route B: Cal ID webhooks (protected by ?key=...)
-  if (!e || !e.parameter || e.parameter.key !== secret_()) return json_({ ok: false, error: 'unauthorized' });
+  if (!e || !e.parameter || e.parameter.key !== secret_()) {
+    logEvent_('WARN', 'webhook', 'Rejected a webhook call: missing or wrong ?key=. Check the URL saved in Cal ID.');
+    alert_('Webhook rejected (wrong or missing key)', 'A call to the Apps Script webhook was rejected because the key did not match.\nOpen Cal ID > the event > Webhooks and check the URL still ends with ?key=YOUR_KEY.');
+    return json_({ ok: false, error: 'unauthorized' });
+  }
+  touch_('LAST_WEBHOOK');
   const lock = LockService.getScriptLock();
   lock.waitLock(25000);
-  try { handleEvent_(body); } catch (err) { console.error(err); } finally { lock.releaseLock(); }
+  try {
+    handleEvent_(body);
+  } catch (err) {
+    const pl = (body && body.payload) || {};
+    logEvent_('ERROR', 'webhook', (body && body.triggerEvent) + ' ' + (pl.uid || '') + ': ' + (err && err.message ? err.message : err));
+    alert_('Webhook processing failed', 'Event: ' + (body && body.triggerEvent) + '\nBooking: ' + (pl.uid || '?') + '\nError: ' + (err && err.stack ? err.stack : err));
+  } finally { lock.releaseLock(); }
   return json_({ ok: true });
 }
 
@@ -457,6 +501,8 @@ function handleSupport_(body) {
     sh.appendRow([new Date(), name, email, "'" + phone, topic, priority, session, message, 'New']);
   } catch (err) {
     console.error('support write error:', err);
+    logEvent_('ERROR', 'support', err && err.message ? err.message : err);
+    alert_('Support message could not be saved', String(err && err.stack ? err.stack : err) + '\n\nFrom: ' + name + ' / ' + email + ' / ' + phone + '\nMessage: ' + message);
     return { ok: false, error: 'Could not send your message right now. Please try again.' };
   } finally {
     lock.releaseLock();
@@ -513,6 +559,8 @@ function handleFeedback_(body) {
     cache.remove('testimonials_v1');
   } catch (err) {
     console.error('feedback write error:', err);
+    logEvent_('ERROR', 'feedback', err && err.message ? err.message : err);
+    alert_('Feedback could not be saved', String(err && err.stack ? err.stack : err) + '\n\nStudent: ' + name + ' / ' + email + '\nFeedback: ' + helped);
     return { ok: false, error: 'Could not save your feedback right now. Please try again.' };
   } finally {
     lock.releaseLock();
@@ -713,4 +761,167 @@ function writeRow_(sh, f) {
   });
   v[COL['Last updated']] = now;
   sh.getRange(row, 1, 1, HEADERS.length).setValues([v]);
+}
+
+
+// ---------------------------------------------------------------- Monitoring & alerts
+
+function ensureLogsSheet_() {
+  const sh = sheetByGidOrName_(null, LOGS_NAME, true);
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, LOG_HEADERS.length).setValues([LOG_HEADERS]).setFontWeight('bold').setBackground('#fde4ee');
+    sh.setFrozenRows(1);
+    sh.setColumnWidth(1, 160); sh.setColumnWidth(2, 80); sh.setColumnWidth(3, 110); sh.setColumnWidth(4, 600);
+  }
+  return sh;
+}
+
+function logEvent_(level, source, msg) {
+  try {
+    const sh = ensureLogsSheet_();
+    sh.appendRow([new Date(), level, source, String(msg).slice(0, 800)]);
+    if (sh.getLastRow() > 3000) sh.deleteRows(2, 1000);   // keep the log small
+  } catch (err) { console.error('log failed:', err); }
+}
+
+function alertEmail_() {
+  const p = PropertiesService.getScriptProperties().getProperty('ALERT_EMAIL');
+  return p || Session.getEffectiveUser().getEmail();
+}
+
+/** Alert about a problem. The same subject is sent at most once an hour. */
+function alert_(subject, body) {
+  try {
+    const cache = CacheService.getScriptCache();
+    const k = 'alert:' + String(subject).slice(0, 80);
+    if (cache.get(k)) return;
+    cache.put(k, '1', 3600);
+    MailApp.sendEmail({ to: alertEmail_(), subject: '[Leena site ALERT] ' + subject, body: String(body) });
+  } catch (err) { console.error('alert failed:', err); }
+}
+
+/** Plain notification (new feedback / support message). Not throttled. */
+function notify_(subject, body) {
+  try {
+    MailApp.sendEmail({ to: alertEmail_(), subject: '[Leena site] ' + subject, body: String(body) });
+  } catch (err) { console.error('notify failed:', err); }
+}
+
+function touch_(key) {
+  try { PropertiesService.getScriptProperties().setProperty(key, String(Date.now())); } catch (err) { console.error(err); }
+}
+
+function isoOrNull_(key) {
+  const v = Number(PropertiesService.getScriptProperties().getProperty(key) || 0);
+  return v ? new Date(v).toISOString() : null;
+}
+
+function countErrorsSince_(ms) {
+  const sh = sheetByGidOrName_(null, LOGS_NAME, false);
+  if (!sh || sh.getLastRow() < 2) return 0;
+  const n = Math.min(300, sh.getLastRow() - 1);
+  const vals = sh.getRange(sh.getLastRow() - n + 1, 1, n, 2).getValues();
+  let c = 0;
+  vals.forEach(function (r) {
+    const t = new Date(r[0]).getTime();
+    if (String(r[1]) === 'ERROR' && t >= Date.now() - ms) c++;
+  });
+  return c;
+}
+
+/** Cheap status for uptime monitors: GET <exec>?action=health  (look for "ok":true). */
+function getHealth_() {
+  const out = { ok: true, checkedAt: new Date().toISOString(), problems: [] };
+  [['Bookings', SHEET_NAME], ['Feedback', FEEDBACK_NAME], ['Support', SUPPORT_NAME]].forEach(function (x) {
+    const sh = x[0] === 'Feedback' ? sheetByGidOrName_(FEEDBACK_GID, FEEDBACK_NAME, false)
+      : (x[0] === 'Support' ? sheetByGidOrName_(null, SUPPORT_NAME, false)
+        : SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME));
+    if (!sh) { out.problems.push(x[0] + ' tab is missing'); return; }
+    out[x[0].toLowerCase() + 'Rows'] = Math.max(0, sh.getLastRow() - 1);
+  });
+  const bk = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  if (bk && String(bk.getRange(1, 1).getValue()) !== HEADERS[0]) out.problems.push('Bookings header row changed');
+  out.lastWebhookAt = isoOrNull_('LAST_WEBHOOK');
+  out.lastFeedbackAt = isoOrNull_('LAST_FEEDBACK');
+  out.lastSupportAt = isoOrNull_('LAST_SUPPORT');
+  out.errors24h = countErrorsSince_(24 * 3600 * 1000);
+  if (out.problems.length) out.ok = false;
+  return out;
+}
+
+function countRowsSince_(sh, col, ms) {
+  if (!sh || sh.getLastRow() < 2) return 0;
+  const n = sh.getLastRow() - 1;
+  const vals = sh.getRange(2, col, n, 1).getValues();
+  let c = 0;
+  vals.forEach(function (r) {
+    const d = new Date(r[0]);
+    if (!isNaN(d.getTime()) && d.getTime() >= Date.now() - ms) c++;
+  });
+  return c;
+}
+
+function findDuplicateOrBlankIds_(sh) {
+  if (!sh || sh.getLastRow() < 2) return [];
+  const ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();
+  const seen = {}, bad = [];
+  ids.forEach(function (r, i) {
+    const id = String(r[0] || '').trim();
+    if (!id) return;
+    if (seen[id]) bad.push(id);
+    seen[id] = true;
+  });
+  return bad;
+}
+
+/**
+ * Runs once a day (see installTriggers). Emails you ONLY if something looks wrong,
+ * plus a short daily summary when there was activity.
+ */
+function healthCheck() {
+  const problems = [];
+  const h = getHealth_();
+  h.problems.forEach(function (p) { problems.push(p); });
+
+  const last = Number(PropertiesService.getScriptProperties().getProperty('LAST_WEBHOOK') || 0);
+  const quietDays = last ? (Date.now() - last) / 86400000 : null;
+  if (quietDays !== null && quietDays > 4) {
+    problems.push('No Cal ID webhook has arrived for ' + Math.floor(quietDays) + ' days. If you had bookings, the webhook may be paused: open Cal ID > Event Types > each event > Webhooks and make sure it is active.');
+  }
+  if (h.errors24h > 0) problems.push(h.errors24h + ' error(s) in the Logs tab in the last 24 hours.');
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const bk = ss.getSheetByName(SHEET_NAME);
+  const dups = findDuplicateOrBlankIds_(bk);
+  if (dups.length) problems.push('Duplicate booking IDs in the Bookings tab: ' + dups.slice(0, 5).join(', '));
+
+  const day = 24 * 3600 * 1000;
+  const newBookings = countRowsSince_(bk, COL['Booked on'] + 1, day);
+  const newFeedback = countRowsSince_(sheetByGidOrName_(FEEDBACK_GID, FEEDBACK_NAME, false), 1, day);
+  const newSupport = countRowsSince_(sheetByGidOrName_(null, SUPPORT_NAME, false), 1, day);
+
+  const summary = 'Last 24 hours: ' + newBookings + ' new bookings, ' + newFeedback + ' feedback, ' + newSupport + ' support messages.\n' +
+    'Totals: ' + (h.bookingsRows || 0) + ' booking rows, ' + (h.feedbackRows || 0) + ' feedback rows, ' + (h.supportRows || 0) + ' support rows.\n' +
+    'Last webhook: ' + (h.lastWebhookAt || 'never') + '\nLast feedback: ' + (h.lastFeedbackAt || 'never') + '\nLast support message: ' + (h.lastSupportAt || 'never');
+
+  if (problems.length) {
+    logEvent_('WARN', 'health', problems.join(' | '));
+    alert_('Daily health check found problems', problems.join('\n- ') + '\n\n' + summary);
+  } else {
+    logEvent_('INFO', 'health', 'OK. ' + newBookings + ' bookings, ' + newFeedback + ' feedback, ' + newSupport + ' support in 24h');
+    if (newBookings + newFeedback + newSupport > 0) notify_('Daily summary', summary);
+  }
+}
+
+/** Run once from the editor: sets up the daily health check and starts the webhook silence timer. */
+function installTriggers() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'healthCheck') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('healthCheck').timeBased().everyDays(1).atHour(9).inTimezone(TZ).create();
+  if (!PropertiesService.getScriptProperties().getProperty('LAST_WEBHOOK')) touch_('LAST_WEBHOOK');
+  ensureLogsSheet_();
+  logEvent_('INFO', 'setup', 'Daily health check installed. Alerts go to ' + alertEmail_());
+  MailApp.sendEmail({ to: alertEmail_(), subject: '[Leena site] Monitoring is on',
+    body: 'Daily health check installed (runs around 9 AM IST). You will get an email if a webhook fails, a form cannot be saved, or no webhook arrives for several days. New feedback and support messages will also be emailed here.' });
 }

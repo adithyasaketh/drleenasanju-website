@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEET PG 2027 Tracker — Dr Leena Sanju</title>
+<meta name="theme-color" content="#7c2d4e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NEET PG 2027">
+<link rel="canonical" href="https://drleenasanju.in/resources/tracker">
+<meta name="description" content="Free 4-revision NEET PG 2027 tracker by Dr Leena Sanju. Your ticks save automatically on your own phone.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c2d4e'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%A9%BA%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;background:#fdf6f8;color:#33202a;padding-bottom:84px}
+header{background:linear-gradient(135deg,#7c2d4e,#b04a72);color:#fff;padding:22px 18px 18px}
+header h1{margin:0;font-size:22px}header p{margin:6px 0 0;opacity:.94;font-size:14px;line-height:1.45}
+#saved-line{font-size:12px;font-weight:700;color:#ffd9e7}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 6px rgba(124,45,78,.08)}
+.card h2{margin:0 0 4px;font-size:18px}.sub{color:#7a5a68;font-size:13px;margin:0 0 10px;line-height:1.55}
+.bar{height:10px;background:#f3dde6;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#b04a72;border-radius:99px;transition:width .3s}
+.row{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid #f6e6ed;cursor:pointer}
+.row:last-child{border-bottom:0}.row.done .s{color:#a07c8d;text-decoration:line-through}
+input[type=checkbox]{width:24px;height:24px;accent-color:#b04a72;flex:none;margin-top:1px}
+.d{font-size:12px;font-weight:700;color:#b04a72;min-width:92px;padding-top:3px}
+.s{font-weight:600}.t{font-size:12px;color:#7a5a68}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #f0d9e3;display:flex;z-index:9;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:10px 2px 12px;font-size:12px;color:#7a5a68;cursor:pointer;font:inherit}
+nav button.on{color:#7c2d4e;font-weight:800}nav span{display:block;font-size:19px}
+button.btn{background:#7c2d4e;color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700;width:100%;margin:6px 0;cursor:pointer;font:inherit}
+button.ghost{background:#fbeef3;color:#7c2d4e}
+input[type=number],input[type=text],select,textarea{width:100%;padding:10px;border:1px solid #eccfdb;border-radius:10px;font:inherit;margin:4px 0 10px;background:#fff}
+label{font-size:13px;font-weight:600;color:#5c3a49}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{aspect-ratio:1;border-radius:10px;background:#fbeef3;border:1px solid #f0d9e3;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#5c3a49;-webkit-tap-highlight-color:transparent}
+.day b{font-size:14px}.day.done{background:#7c2d4e;color:#fff}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f6e6ed;font-size:14px}
+.hide{display:none}.big{font-size:30px;font-weight:800;color:#7c2d4e}
+.warn{background:#fff3e0;border:1px solid #f0c98a;color:#6b4a12;border-radius:16px;padding:14px 16px;margin:12px 0;font-size:13px;line-height:1.55}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;background:#33202a;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+#toast.show{opacity:1;transform:translateX(-50%)}
+</style></head><body>
+<header><a href="/resources" style="display:inline-block;margin-bottom:8px;color:#ffd9e7;font-size:13px;font-weight:700;text-decoration:none">← All free resources</a><h1>NEET PG 2027 Tracker 🩺</h1>
+<p>4 revisions · Jan–Aug 2027 · by Dr Leena Sanju (AIR 111138 → 1343)<br>
+<span id="saved-line">✓ Your ticks save automatically on this phone</span></p></header>
+<div class="wrap">
+<div id="storage-warn" class="warn hide"></div>
+<section id="tab-home"></section>
+<section id="tab-rev" class="hide"></section>
+<section id="tab-daily" class="hide"></section>
+<section id="tab-gt" class="hide"></section>
+<section id="tab-mist" class="hide"></section>
+<div class="card"><h2>Backup your progress</h2>
+<p class="sub">Everything saves automatically in this browser on this phone — no login, no subscription. Download a backup now and then, and before changing phone or browser. Restore it on the new phone and continue from the same place.</p>
+<button class="btn" onclick="backup()">⬇ Download backup</button>
+<button class="btn ghost" onclick="document.getElementById('imp').click()">⬆ Restore backup</button>
+<input type="file" id="imp" accept=".json,application/json" class="hide" onchange="restore(this)">
+<button class="btn ghost" onclick="resetAll()">Reset everything</button></div>
+<p class="sub" style="text-align:center">Made free for NEET PG 2027 aspirants 💗<br>Telegram: NEET PG with Dr Leena Sanju · Instagram @leenasanju_gurrampati</p>
+</div>
+<nav id="nav"></nav><div id="toast">Saved ✓</div>
+<script>
+const DATA={"revisions": [{"n": 1, "title": "1st Revision", "dates": "Jan 1 \u2013 Mar 20", "note": "SWT = subject-wise test, on the last day of each subject.", "items": [{"d": "Jan 1\u20133", "s": "Physiology", "t": "SWT Jan 3"}, {"d": "Jan 4\u20137", "s": "Pathology", "t": "SWT Jan 7"}, {"d": "Jan 8\u201312", "s": "Pharmacology", "t": "SWT Jan 12"}, {"d": "Jan 13\u201318", "s": "Medicine", "t": "SWT Jan 18"}, {"d": "Jan 19", "s": "Buffer", "t": ""}, {"d": "Jan 20", "s": "GT 1", "t": "Analyse same day"}, {"d": "Jan 21\u201323", "s": "Pediatrics", "t": "SWT Jan 23"}, {"d": "Jan 24\u201325", "s": "Psychiatry", "t": "SWT Jan 25"}, {"d": "Jan 26", "s": "Buffer", "t": ""}, {"d": "Jan 27\u201330", "s": "Anatomy", "t": "SWT Jan 30"}, {"d": "Jan 31 \u2013 Feb 5", "s": "Surgery", "t": "SWT Feb 5"}, {"d": "Feb 6\u20138", "s": "Orthopaedics", "t": "SWT Feb 8"}, {"d": "Feb 9", "s": "Buffer", "t": ""}, {"d": "Feb 10", "s": "GT 2", "t": "Analyse same day"}, {"d": "Feb 11\u201313", "s": "Microbiology", "t": "SWT Feb 13"}, {"d": "Feb 14\u201315", "s": "Dermatology", "t": "SWT Feb 15"}, {"d": "Feb 16\u201317", "s": "Anaesthesia", "t": "SWT Feb 17"}, {"d": "Feb 18\u201319", "s": "Radiology", "t": "SWT Feb 19"}, {"d": "Feb 20", "s": "Buffer", "t": ""}, {"d": "Feb 21\u201326", "s": "OBG", "t": "SWT Feb 26"}, {"d": "Feb 27", "s": "GT 3", "t": "Analyse same day"}, {"d": "Feb 28 \u2013 Mar 3", "s": "Biochemistry", "t": "SWT Mar 3"}, {"d": "Mar 4\u20135", "s": "Forensic Medicine", "t": "SWT Mar 5"}, {"d": "Mar 6\u20139", "s": "PSM", "t": "SWT Mar 9"}, {"d": "Mar 10\u201312", "s": "Ophthalmology", "t": "SWT Mar 12"}, {"d": "Mar 13\u201315", "s": "ENT", "t": "SWT Mar 15"}, {"d": "Mar 16", "s": "Buffer", "t": ""}, {"d": "Mar 17", "s": "GT 4", "t": "Analyse same day"}, {"d": "Mar 18\u201320", "s": "Pending subjects & weak topics", "t": ""}]}, {"n": 2, "title": "2nd Revision \u2014 Retain", "dates": "Mar 21 \u2013 May 31", "note": "Test & discussion (T&D) on the last day of each subject.", "items": [{"d": "Mar 21\u201323", "s": "Physiology", "t": ""}, {"d": "Mar 24\u201327", "s": "Pathology", "t": ""}, {"d": "Mar 28", "s": "Psychiatry", "t": ""}, {"d": "Mar 29", "s": "Revision day", "t": ""}, {"d": "Mar 30", "s": "GT 5", "t": ""}, {"d": "Mar 31 \u2013 Apr 4", "s": "Medicine", "t": ""}, {"d": "Apr 5\u20137", "s": "Anatomy", "t": ""}, {"d": "Apr 8", "s": "Revision day", "t": ""}, {"d": "Apr 9", "s": "GT 6", "t": ""}, {"d": "Apr 10\u201313", "s": "Pharmacology", "t": ""}, {"d": "Apr 14\u201317", "s": "PSM", "t": ""}, {"d": "Apr 18", "s": "Revision day", "t": ""}, {"d": "Apr 19", "s": "GT 7", "t": ""}, {"d": "Apr 20\u201324", "s": "Surgery", "t": ""}, {"d": "Apr 25\u201327", "s": "Pediatrics", "t": ""}, {"d": "Apr 28", "s": "Revision day", "t": ""}, {"d": "Apr 29", "s": "GT 8", "t": ""}, {"d": "Apr 30 \u2013 May 4", "s": "OBG", "t": ""}, {"d": "May 5\u20137", "s": "Microbiology", "t": ""}, {"d": "May 8", "s": "Revision day", "t": ""}, {"d": "May 9", "s": "GT 9", "t": ""}, {"d": "May 10\u201311", "s": "Biochemistry", "t": ""}, {"d": "May 12\u201313", "s": "Ophthalmology", "t": ""}, {"d": "May 14\u201315", "s": "ENT", "t": ""}, {"d": "May 16\u201317", "s": "Forensic Medicine", "t": ""}, {"d": "May 18", "s": "Revision day", "t": ""}, {"d": "May 19", "s": "GT 10", "t": ""}, {"d": "May 20\u201321", "s": "Orthopaedics", "t": ""}, {"d": "May 22\u201323", "s": "Dermatology", "t": ""}, {"d": "May 24\u201325", "s": "Anaesthesia", "t": ""}, {"d": "May 26\u201327", "s": "Radiology", "t": ""}, {"d": "May 28", "s": "Revision day", "t": ""}, {"d": "May 29", "s": "GT 11", "t": ""}, {"d": "May 30\u201331", "s": "Buffer: weak topics", "t": ""}]}, {"n": 3, "title": "3rd Revision \u2014 Speed up", "dates": "Jun 1 \u2013 Jul 15", "note": "PYQs, wrong MCQs + a T&D per subject. After each Sunday GT, revise your weakest topic. One-day subjects Jul 5\u201310 & Jul 12\u201314 can be swapped.", "items": [{"d": "Jun 1\u20132", "s": "Physiology", "t": ""}, {"d": "Jun 3\u20135", "s": "Pathology", "t": ""}, {"d": "Jun 6", "s": "GT 12", "t": ""}, {"d": "Jun 7\u201310", "s": "Medicine", "t": ""}, {"d": "Jun 11\u201312", "s": "Anatomy", "t": ""}, {"d": "Jun 13", "s": "GT 13", "t": ""}, {"d": "Jun 14\u201316", "s": "Pharmacology", "t": ""}, {"d": "Jun 17\u201319", "s": "PSM", "t": ""}, {"d": "Jun 20", "s": "GT 14", "t": ""}, {"d": "Jun 21\u201324", "s": "Surgery", "t": ""}, {"d": "Jun 25\u201326", "s": "Pediatrics", "t": ""}, {"d": "Jun 27", "s": "GT 15", "t": ""}, {"d": "Jun 28 \u2013 Jul 1", "s": "OBG", "t": ""}, {"d": "Jul 2\u20133", "s": "Microbiology", "t": ""}, {"d": "Jul 4", "s": "GT 16", "t": ""}, {"d": "Jul 5", "s": "Ophthalmology", "t": ""}, {"d": "Jul 6", "s": "ENT", "t": ""}, {"d": "Jul 7", "s": "Biochemistry", "t": ""}, {"d": "Jul 8", "s": "Forensic Medicine", "t": ""}, {"d": "Jul 9", "s": "Orthopaedics", "t": ""}, {"d": "Jul 10", "s": "Psychiatry", "t": ""}, {"d": "Jul 11", "s": "GT 17", "t": ""}, {"d": "Jul 12", "s": "Dermatology", "t": ""}, {"d": "Jul 13", "s": "Anaesthesia", "t": ""}, {"d": "Jul 14", "s": "Radiology", "t": ""}, {"d": "Jul 15", "s": "Buffer", "t": ""}]}, {"n": 4, "title": "4th Revision \u2014 Final", "dates": "Jul 16 \u2013 Aug 28", "note": "Only your notes, marked points, images and wrong MCQs.", "items": [{"d": "Jul 16", "s": "Physiology", "t": ""}, {"d": "Jul 17", "s": "Pathology", "t": ""}, {"d": "Jul 18", "s": "GT 18", "t": ""}, {"d": "Jul 19\u201322", "s": "Medicine", "t": ""}, {"d": "Jul 23\u201324", "s": "Pharmacology", "t": ""}, {"d": "Jul 25", "s": "GT 19 (last GT)", "t": ""}, {"d": "Jul 26\u201329", "s": "Surgery", "t": ""}, {"d": "Jul 30 \u2013 Aug 2", "s": "OBG", "t": ""}, {"d": "Aug 3\u20135", "s": "PSM", "t": ""}, {"d": "Aug 6", "s": "Buffer", "t": ""}, {"d": "Aug 7\u20138", "s": "Anatomy", "t": ""}, {"d": "Aug 9", "s": "Biochemistry", "t": ""}, {"d": "Aug 10\u201311", "s": "Microbiology", "t": ""}, {"d": "Aug 12\u201313", "s": "Pediatrics", "t": ""}, {"d": "Aug 14", "s": "Ophthalmology", "t": ""}, {"d": "Aug 15", "s": "ENT", "t": ""}, {"d": "Aug 16", "s": "Orthopaedics", "t": ""}, {"d": "Aug 17", "s": "Psychiatry", "t": ""}, {"d": "Aug 18", "s": "Dermatology", "t": ""}, {"d": "Aug 19", "s": "Anaesthesia", "t": ""}, {"d": "Aug 20", "s": "Radiology", "t": ""}, {"d": "Aug 21", "s": "Forensic Medicine", "t": ""}, {"d": "Aug 22", "s": "Buffer", "t": ""}, {"d": "Aug 23\u201326", "s": "Rapid round: images, PYQs, volatile facts", "t": ""}, {"d": "Aug 27", "s": "Light revision", "t": ""}, {"d": "Aug 28", "s": "Rest & exam preparation", "t": ""}]}], "gts": [["GT 1", "Jan 20"], ["GT 2", "Feb 10"], ["GT 3", "Feb 27"], ["GT 4", "Mar 17"], ["GT 5", "Mar 30"], ["GT 6", "Apr 9"], ["GT 7", "Apr 19"], ["GT 8", "Apr 29"], ["GT 9", "May 9"], ["GT 10", "May 19"], ["GT 11", "May 29"], ["GT 12", "Jun 6"], ["GT 13", "Jun 13"], ["GT 14", "Jun 20"], ["GT 15", "Jun 27"], ["GT 16", "Jul 4"], ["GT 17", "Jul 11"], ["GT 18", "Jul 18"], ["GT 19", "Jul 25"]]}, KEY='neetpg2027-leena-v1';
+let storageOK=true, toastTimer=null;
+function blank(){return{check:{},daily:{},gt:{},mist:[],draft:{},name:'',updatedAt:0}}
+function norm(x){const s=Object.assign(blank(),x&&typeof x==='object'?x:{});
+ s.check=s.check||{};s.daily=s.daily||{};s.gt=s.gt||{};s.mist=Array.isArray(s.mist)?s.mist:[];
+ s.draft=s.draft||{};s.name=s.name||'';s.updatedAt=+s.updatedAt||0;return s}
+function loadLocal(){try{const t='__t'+Date.now();localStorage.setItem(t,'1');localStorage.removeItem(t);
+ return norm(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){storageOK=false;return blank()}}
+let S=loadLocal();
+/* Second copy in IndexedDB: if one store is cleared, the newer copy wins. */
+function idb(){return new Promise(res=>{try{const r=indexedDB.open('neetpg2027-leena',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('kv');
+ r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+async function idbGet(){const db=await idb();if(!db)return null;
+ return new Promise(res=>{try{const q=db.transaction('kv').objectStore('kv').get(KEY);
+ q.onsuccess=()=>res(q.result?norm(q.result):null);q.onerror=()=>res(null)}catch(e){res(null)}})}
+async function idbPut(){const db=await idb();if(!db)return;
+ try{db.transaction('kv','readwrite').objectStore('kv').put(JSON.parse(JSON.stringify(S)),KEY)}catch(e){}}
+function savedLine(){const el=document.getElementById('saved-line');if(!el)return;
+ if(!storageOK){el.textContent='⚠ This browser is blocking saving — open in Chrome/Safari (see below)';return}
+ el.textContent=S.updatedAt?('✓ Saved on this phone · '+new Date(S.updatedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))
+ :'✓ Your ticks save automatically on this phone'}
+function toast(){const t=document.getElementById('toast');if(!t||!storageOK)return;
+ t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1100)}
+function save(showToast){S.updatedAt=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true}catch(e){storageOK=false}
+ idbPut();savedLine();warnCheck();if(showToast)toast()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+window.addEventListener('pagehide',()=>save());
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+function warnCheck(){const w=document.getElementById('storage-warn');if(!w)return;
+ const ua=navigator.userAgent||'';
+ const inApp=/Instagram|FBAN|FBAV|Telegram|Line\/|Twitter/i.test(ua);
+ if(!storageOK){w.classList.remove('hide');
+  w.innerHTML='<b>⚠ Saving is blocked in this browser.</b><br>Tap the <b>⋯</b> menu and choose <b>Open in browser</b> (Chrome on Android, Safari on iPhone), then use the tracker there. Until then, download a backup below before closing.'}
+ else if(inApp){w.classList.remove('hide');
+  w.innerHTML='<b>💗 One small step first:</b> you opened this inside an app. Tap <b>⋯ → Open in browser</b> (Chrome / Safari) and bookmark it there — ticks made inside the app may not carry over, but ticks in your browser stay saved on this phone.'}
+ else w.classList.add('hide')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tabs=[['home','🏠','Home'],['rev','📚','Revisions'],['daily','✅','Daily 50'],['gt','📝','GTs'],['mist','🎯','Mistakes']];
+document.getElementById('nav').innerHTML=tabs.map(t=>`<button data-t="${t[0]}" onclick="show('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
+function show(id){tabs.forEach(t=>document.getElementById('tab-'+t[0]).classList.toggle('hide',t[0]!==id));
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));window.scrollTo(0,0);render()}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function revHTML(r){const done=r.items.filter((_,i)=>S.check[r.n+'-'+i]).length;
+return `<div class="card"><h2>${r.title}</h2><p class="sub">${r.dates} · ${done}/${r.items.length} done (${pct(done,r.items.length)}%)<br>${r.note}</p>
+<div class="bar"><i style="width:${pct(done,r.items.length)}%"></i></div>`+
+r.items.map((it,i)=>`<label class="row ${S.check[r.n+'-'+i]?'done':''}"><input type="checkbox" ${S.check[r.n+'-'+i]?'checked':''} onchange="tick('${r.n}-${i}',this.checked)"><span class="d">${it.d}</span><span><span class="s">${it.s}</span>${it.t?`<br><span class="t">${it.t}</span>`:''}</span></label>`).join('')+'</div>'}
+function tick(k,v){S.check[k]=v;save(true);render()}
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+function days(){let a=[];for(let m=0;m<8;m++){let n=[31,28,31,30,31,30,31,31][m];
+for(let d=1;d<=n;d++){if(m===7&&d>27)break;a.push(months[m]+' '+d)}}return a}
+function render(){
+ const tot=DATA.revisions.reduce((a,r)=>a+r.items.length,0);
+ const done=DATA.revisions.reduce((a,r)=>a+r.items.filter((_,i)=>S.check[r.n+'-'+i]).length,0);
+ const dd=Object.values(S.daily).filter(Boolean).length, all=days();
+ const gtd=DATA.gts.filter((g,i)=>S.gt[i]&&String(S.gt[i].score||'').trim()!=='').length;
+ document.getElementById('tab-home').innerHTML=`<div class="card"><h2>${S.name?esc(S.name)+', your':'Your'} progress 💗</h2>
+ <p class="sub">Consistency beats intensity. One day at a time.</p>
+ <div class="big">${pct(done,tot)}%</div><p class="sub">of the 4-revision schedule ticked (${done}/${tot})</p>
+ <div class="bar"><i style="width:${pct(done,tot)}%"></i></div>
+ <div class="stat"><span>✅ Daily 50 MCQs</span><b>${dd} / ${all.length} days</b></div>
+ <div class="stat"><span>📝 Grand tests done</span><b>${gtd} / 19</b></div>
+ <div class="stat"><span>🎯 Mistakes logged</span><b>${S.mist.length}</b></div>
+ <label style="display:block;margin-top:12px">Your name (optional)</label>
+ <input type="text" value="${esc(S.name)}" placeholder="e.g. Ananya" oninput="S.name=this.value;save()" onchange="render()"></div>`+
+ DATA.revisions.map(r=>{const d=r.items.filter((_,i)=>S.check[r.n+'-'+i]).length;
+ return `<div class="card"><h2>${r.title}</h2><p class="sub">${r.dates} · ${d}/${r.items.length} (${pct(d,r.items.length)}%)</p><div class="bar"><i style="width:${pct(d,r.items.length)}%"></i></div></div>`}).join('')+
+ `<div class="card"><h2>How to use</h2><p class="sub">
+ 1. Keep opening this <b>same link</b> in the <b>same browser</b> (Chrome / Safari).<br>
+ 2. <b>Android:</b> ⋮ menu → <b>Add to Home screen</b>. <b>iPhone:</b> Share → <b>Add to Home Screen</b>. Then it opens like an app.<br>
+ 3. Tick subjects, daily 50 MCQs and GTs — <b>everything saves automatically on this phone</b>, even after you close it. Watch for “Saved ✓”.<br>
+ 4. Analyse every GT the same day and log mistakes in the Mistakes tab.<br>
+ 5. Download a backup now and then (below), so you never lose progress if you change phones.</p></div>`;
+ document.getElementById('tab-rev').innerHTML=DATA.revisions.map(revHTML).join('');
+ let dh=`<div class="card"><h2>Daily 50 MCQs ✅</h2><p class="sub">Custom module of at least 50 MCQs every day, Jan 1 – Aug 27 (Aug 28 is rest). Tap a day when done. ${dd}/${all.length} days done.</p></div>`;
+ months.forEach(m=>{dh+=`<div class="card"><h2>${m} 2027</h2><div class="grid">`+
+ all.filter(x=>x.startsWith(m+' ')).map(x=>`<div class="day ${S.daily[x]?'done':''}" onclick="dayTick('${x}')"><b>${x.split(' ')[1]}</b>${S.daily[x]?'✓':''}</div>`).join('')+'</div></div>'});
+ document.getElementById('tab-daily').innerHTML=dh;
+ document.getElementById('tab-gt').innerHTML=`<div class="card"><h2>Grand Tests 📝</h2><p class="sub">19 GTs. Analyse every GT the same day — score, correct, silly mistakes, weakest subject. Typing saves automatically.</p></div>`+
+ DATA.gts.map((g,i)=>{const v=S.gt[i]||{};return `<div class="card"><h2>${g[0]} · ${g[1]}</h2>
+ <label>Score / correct answers</label><input type="text" inputmode="numeric" value="${esc(v.score)}" oninput="gtSet(${i},'score',this.value)" placeholder="e.g. 128 correct">
+ <label>Silly mistakes (count)</label><input type="number" min="0" value="${esc(v.silly)}" oninput="gtSet(${i},'silly',this.value)">
+ <label>Weakest subject / topic</label><input type="text" value="${esc(v.weak)}" oninput="gtSet(${i},'weak',this.value)" placeholder="e.g. Pharmacology — ANS">
+ <label><input type="checkbox" style="width:20px;height:20px" ${v.analysed?'checked':''} onchange="gtSet(${i},'analysed',this.checked)"> Analysed same day</label></div>`}).join('');
+ const cats=['Concept gap','Silly / reading error','Recall / volatile fact','Image-based','Time pressure','Guessed'];
+ const counts=cats.map(c=>[c,S.mist.filter(m=>m.cat===c).length]).sort((a,b)=>b[1]-a[1]);
+ const dr=S.draft||{};
+ document.getElementById('tab-mist').innerHTML=`<div class="card"><h2>My Mistakes 🎯</h2>
+ <p class="sub">Log every wrong MCQ pattern. Your biggest mark-loser shows first.</p>
+ ${S.mist.length?counts.filter(c=>c[1]).map(c=>`<div class="stat"><span>${c[0]}</span><b>${c[1]}</b></div>`).join(''):'<p class="sub">No mistakes logged yet.</p>'}
+ <label>Subject</label><input type="text" id="m-sub" value="${esc(dr.sub)}" placeholder="e.g. Pathology" oninput="draftSet('sub',this.value)">
+ <label>Topic / what went wrong</label><input type="text" id="m-top" value="${esc(dr.top)}" placeholder="e.g. Confused transudate vs exudate" oninput="draftSet('top',this.value)">
+ <label>Reason</label><select id="m-cat" onchange="draftSet('cat',this.value)">${cats.map(c=>`<option ${dr.cat===c?'selected':''}>${c}</option>`).join('')}</select>
+ <button class="btn" onclick="addMist()">+ Add mistake</button></div>`+
+ S.mist.slice().reverse().map((m,i)=>`<div class="card"><b>${esc(m.sub)}</b> · ${esc(m.cat)}<p class="sub">${esc(m.top)}</p><button class="btn ghost" onclick="delMist(${S.mist.length-1-i})">Delete</button></div>`).join('');
+ savedLine();warnCheck();
+}
+function dayTick(x){S.daily[x]=!S.daily[x];save(true);render()}
+function gtSet(i,k,v){S.gt[i]=S.gt[i]||{};S.gt[i][k]=v;save()}
+function draftSet(k,v){S.draft=S.draft||{};S.draft[k]=v;save()}
+function addMist(){const sub=document.getElementById('m-sub').value.trim(),top=document.getElementById('m-top').value.trim();
+if(!sub&&!top)return alert('Write the subject or topic first 💗');
+S.mist.push({sub,top,cat:document.getElementById('m-cat').value});S.draft={};save(true);render()}
+function delMist(i){S.mist.splice(i,1);save(true);render()}
+function backup(){const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));
+a.download='neet-pg-2027-tracker-backup.json';document.body.appendChild(a);a.click();a.remove()}
+function restore(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);
+if(!x||typeof x!=='object'||!('check' in x||'daily' in x||'gt' in x))throw 0;
+S=norm(x);save(true);render();alert('Backup restored ✓')}
+catch(e){alert('That file could not be read.')}});inp.value=''}
+function resetAll(){if(confirm('Delete all ticks and start again?')){S=blank();save(true);render()}}
+show('home');
+/* Restore the newer copy if IndexedDB has one (e.g. local storage was cleared). */
+idbGet().then(other=>{if(other&&other.updatedAt>S.updatedAt){S=other;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ render()}else if(S.updatedAt)idbPut()});
+</script></body></html>
