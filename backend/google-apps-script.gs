@@ -714,6 +714,17 @@ function handleEvent_(body) {
     case 'BOOKING_CANCELLED':
       f['Status'] = 'Cancelled';
       if (p.cancellationReason) noteParts.push('Cancel reason: ' + p.cancellationReason);
+      if (p.cancelledBy) noteParts.push('Cancelled by: ' + p.cancelledBy);
+      // A PAID booking was cancelled: tell the host right away (e.g. "Cancelled in Google Calendar").
+      if (cur['Payment'] === 'Paid') {
+        notify_('PAID booking cancelled: ' + (name || 'student') + ' / ' + (p.eventTitle || p.type || ''),
+          'A paid booking was cancelled.\n\nStudent: ' + name + ' (' + (a.email || '') + ')\nSession: ' + (p.eventTitle || p.type || '') +
+          '\nWhen: ' + (p.startTime ? Utilities.formatDate(new Date(p.startTime), TZ, 'EEE d MMM, h:mm a') + ' IST' : '?') +
+          '\nReason from Cal ID: ' + (p.cancellationReason || 'none given') + (p.cancelledBy ? '\nCancelled by: ' + p.cancelledBy : '') +
+          '\n\nBy your policy, if the host side cancelled it (for example "Cancelled in Google Calendar"), offer the student a priority reschedule or a full refund.' +
+          '\nCheck Google Calendar > Settings > Trash and Out of office if you did not cancel it.');
+        logEvent_('WARN', 'booking', 'Paid booking cancelled: ' + uid + ' reason=' + (p.cancellationReason || ''));
+      }
       break;
     case 'BOOKING_REJECTED':
       f['Status'] = 'Rejected';
