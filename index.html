@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-course="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -298,6 +298,8 @@
   .nav-links a.btn.nav-join{background:#fff;color:var(--rose);box-shadow:inset 0 0 0 1.5px var(--rose)}
   .nav-links a.btn.nav-join:hover{background:var(--rose);color:#fff}
   #course{scroll-margin-top:130px}
+  /* COURSE FLAG: set data-course="on" on <html> to show the Super Power Circle tile + nav button */
+  html[data-course="off"] .course-only{display:none!important}
   @media (max-width:720px){.nav-join{display:none}}
   @media (max-width:960px){
     .nav-links a:not(.btn){display:none}
@@ -367,7 +369,6 @@
 </svg>
 
 <header class="nav" id="nav">
-  <div class="topbar offer-only"><span>Launch offer ends in <b class="cd js-cd"></b></span><a href="#sessions">Book at ₹199 / ₹299 →</a></div>
   <div class="container">
     <a class="brand" href="#top" aria-label="Dr. Leena Sanju Gurrampati, home">
       <img src="assets/icon.jpg" alt="" width="36" height="36">
@@ -380,7 +381,7 @@
       <a href="#reviews" id="navReviews">Reviews</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Support</a>
-      <a class="btn sm ghost nav-join" href="#course" id="navJoin">Join the circle</a>
+      <a class="btn sm ghost nav-join course-only" href="#course" id="navJoin">Join the circle</a>
       <a class="btn sm" href="#sessions" id="navBook">Book a session</a>
     </nav>
   </div>
@@ -396,7 +397,6 @@
         <h1>From AIR 111138 to <span class="mark">AIR 1343.</span></h1>
         <p class="tagline">I've been where you are. Let me help you get where you want to be.</p>
         <p class="lead">I'm Dr. Leena Sanju Gurrampati, NEET PG 2026, AIR 1343. Get personal guidance on revision, MCQs, GT analysis and mindset from someone who made the climb in one year.</p>
-        <div class="hero-offer offer-only">Launch offer: sessions from ₹199 · ends in <b class="cd js-cd"></b></div>
         <div class="hero-ctas">
           <a class="btn" href="#sessions" id="heroBook">Book a session <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn ghost" href="/resources" id="heroResources">Free resources</a>
@@ -436,13 +436,10 @@
       <div class="section-head reveal">
         <span class="eyebrow">Book a session</span>
         <h2>Choose your 1-on-1 session</h2>
-        <p>Launch pricing for the first batch of students. Pick a session, choose a slot that suits you, and pay securely.</p>
+        <p>Pick a session, choose a slot that suits you, and pay securely.</p>
       </div>
-      <div class="offer-bar offer-only"><span><span class="dot" aria-hidden="true"></span>Launch offer ending soon<b class="cd js-cd"></b></span></div>
-      <p class="offer-note offer-only">After 1 Jan, 11:59 PM, prices go back to ₹1,499 and ₹999. Book now to lock in the launch price.</p>
       <div class="sessions-grid">
         <article class="session featured reveal">
-          <span class="ribbon">Launch offer</span>
           <span class="dur"><svg aria-hidden="true"><use href="#i-clock"/></svg> 45 min · Google Meet</span>
           <h3>Strategy &amp; Mentorship Session</h3>
           <p class="desc">A complete look at your preparation, and a clear plan for what to do next.</p>
@@ -453,11 +450,10 @@
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Choose the right resources and use them well</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mindset, consistency and confidence, plus all your doubts</li>
           </ul>
-          <div class="price"><span class="now">₹299</span><span class="was">₹1,499</span><span class="save">Save 80%</span></div>
+          <div class="price"><span class="now">₹499</span><span class="was">₹1,499</span><span class="save">Save 67%</span></div>
           <a class="btn" data-book="strategy" href="https://cal.id/leenasanju/coaching-strategy-mentorship" target="_blank" rel="noopener" id="bookStrategy">Book now</a>
         </article>
         <article class="session reveal">
-          <span class="ribbon">Launch offer</span>
           <span class="dur"><svg aria-hidden="true"><use href="#i-clock"/></svg> 30 min · Google Meet</span>
           <h3>Grand Test Analysis Session</h3>
           <p class="desc">Turn your latest GT into a list of exactly what to fix.</p>
@@ -468,11 +464,11 @@
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Learn how to approach and practise MCQs</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>A focused plan to improve your next score</li>
           </ul>
-          <div class="price"><span class="now">₹199</span><span class="was">₹999</span><span class="save">Save 80%</span></div>
+          <div class="price"><span class="now">₹399</span><span class="was">₹999</span><span class="save">Save 60%</span></div>
           <a class="btn" data-book="gt" href="https://cal.id/leenasanju/coaching-grand-test-analysis" target="_blank" rel="noopener" id="bookGT">Book now</a>
         </article>
       </div>
-            <article class="session course-tile reveal" id="course">
+            <article class="session course-tile reveal course-only" id="course">
         <span class="ribbon">Launch offer</span>
         <div class="ct-main">
           <span class="dur"><svg aria-hidden="true"><use href="#i-clock"/></svg> 8 months · Jan – Aug 2027 · Only 20 seats</span>
@@ -663,7 +659,6 @@
       <div class="final-card reveal">
         <h2>So, let's learn, improve and achieve your dream rank <span class="hand">together!</span></h2>
         <p>You don't have to figure everything out on your own. Book your 1-on-1 session today.</p>
-        <p class="final-offer offer-only">Launch offer ends in <b class="cd js-cd"></b></p><br>
         <a class="btn" href="#sessions" id="finalBook">Book a session <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -684,7 +679,7 @@
   </div>
 </footer>
 
-<div class="sticky-cta" id="stickyCta"><a class="btn" href="#sessions" id="stickyBook">Book a session · from ₹199<small class="offer-only">Offer ends in <span class="js-cd"></span></small></a></div>
+<div class="sticky-cta" id="stickyCta"><a class="btn" href="#sessions" id="stickyBook">Book a session · from ₹399</a></div>
 
 <!-- Shown when Cal ID redirects back here after a successful booking -->
 <dialog class="modal" id="confirmDlg" aria-labelledby="confirmTitle">
@@ -906,15 +901,6 @@
     dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
     dlg.showModal();
   })();
-</script>
-<script>
-(function(){var els=document.querySelectorAll('.js-cd');if(!els.length)return;
-var end=new Date('2027-01-01T23:59:59+05:30').getTime();
-function p(n){return String(n).padStart(2,'0')}
-function t(){var d=end-Date.now();if(d<=0){document.querySelectorAll('.offer-only').forEach(function(e){e.style.display='none'});return false}
-var D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);
-var x=(D?D+'d ':'')+p(H)+'h '+p(M)+'m '+p(S)+'s';els.forEach(function(e){e.textContent=x});return true}
-if(t()){var i=setInterval(function(){if(!t())clearInterval(i)},1000)}})();
 </script>
 </body>
 </html>
